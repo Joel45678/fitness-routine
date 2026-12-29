@@ -619,17 +619,43 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <h3>Apps Script Web-App verbinden</h3>
-      <p class="meta" style="margin-bottom:12px">Lädt automatisch aus <code>./Skript.txt</code> (Format: <code>URL:...</code> und <code>Token:...</code>).</p>
-      <div class="field"><label for="syncUrl">Web-App URL (/exec)</label><input type="url" id="syncUrl" value="" /></div>
-      <div class="field"><label for="syncToken">SECRET_TOKEN</label><input type="password" id="syncToken" value="" /></div>
-      <div class="actions" style="justify-content:flex-end">
-        <button class="btn btn-sm" data-close="syncModal">Schließen</button>
-        <button class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
-      </div>
+      <p class="meta" style="margin-bottom:12px">
+        Nutzt Apple Passwörter / AutoFill (URL als Benutzername, Token als Passwort).
+      </p>
+  
+      <form id="syncForm" autocomplete="on" style="margin:0;">
+        <div class="field">
+          <label for="syncUrl">Web-App URL (/exec)</label>
+          <input
+            type="url"
+            id="syncUrl"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            value=""
+          />
+        </div>
+        <div class="field">
+          <label for="syncToken">SECRET_TOKEN</label>
+          <input
+            type="password"
+            id="syncToken"
+            name="password"
+            autocomplete="current-password"
+            value=""
+          />
+        </div>
+  
+        <div class="actions" style="justify-content:flex-end">
+          <button type="button" class="btn btn-sm" data-close="syncModal">Schließen</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
+        </div>
+      </form>
     </div>
   </div>
 
