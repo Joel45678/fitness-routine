@@ -619,113 +619,21 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <h3>Apps Script Web-App verbinden</h3>
-      <p class="meta" style="margin-bottom:12px">
-        Nutzt Apple Passwörter / AutoFill (URL als Benutzername, Token als Passwort).
-      </p>
-  
-      <form id="syncForm" autocomplete="on" style="margin:0;">
-        <div class="field">
-          <label for="syncUrl">Web-App URL (/exec)</label>
-          <input
-            type="url"
-            id="syncUrl"
-            name="username"
-            autocomplete="username"
-            autocapitalize="none"
-            autocorrect="off"
-            spellcheck="false"
-            value=""
-          />
-        </div>
-        <div class="field">
-          <label for="syncToken">SECRET_TOKEN</label>
-          <input
-            type="password"
-            id="syncToken"
-            name="password"
-            autocomplete="current-password"
-            value=""
-          />
-        </div>
-  
-        <div class="actions" style="justify-content:flex-end">
-          <button type="button" class="btn btn-sm" data-close="syncModal">Schließen</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
-        </div>
-      </form>
+      <p class="meta" style="margin-bottom:12px">Lädt automatisch aus <code>./Skript.txt</code> (Format: <code>URL:...</code> und <code>Token:...</code>).</p>
+      <div class="field"><label for="syncUrl">Web-App URL (/exec)</label><input type="url" id="syncUrl" value="" /></div>
+      <div class="field"><label for="syncToken">SECRET_TOKEN</label><input type="password" id="syncToken" value="" /></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button class="btn btn-sm" data-close="syncModal">Schließen</button>
+        <button class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
+      </div>
     </div>
   </div>
 
   <script>
-// 1. Deine Lade-Logik sauber kapseln
-    async function runSync(url, token) {
-      localStorage.setItem("fitness_sync_url", url);
-      localStorage.setItem("fitness_sync_token", token);
-    
-      const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
-      const json = await res.json();
-      if (json.status !== "ok") throw new Error(json.message || "Fehler");
-    
-      const liveData = json.data ?? json;
-      const rows = Array.isArray(liveData.log)
-        ? liveData.log
-        : Array.isArray(liveData.training_log?.rows)
-          ? liveData.training_log.rows
-          : [];
-    
-      if (rows.length) {
-        state.data.logs = rows.map((r) => ({
-          datum: String(r.datum || "").slice(0, 10),
-          sportart: r.sportart || "Sonstiges",
-          dauer_min: Number(r.dauer_min) || 0,
-          zone1: Number(r.zone1) || 0,
-          zone2: Number(r.zone2) || 0,
-          zone3: Number(r.zone3) || 0,
-          zone4: Number(r.zone4) || 0,
-          zone5: Number(r.zone5) || 0,
-          notiz: r.notiz || ""
-        }));
-      }
-    
-      if (Array.isArray(liveData.health_metrics)) {
-        state.data.healthMetrics = liveData.health_metrics;
-      }
-    
-      if (liveData.archiv?.length) {
-        state.data.archiv = liveData.archiv.map((f) => ({
-          name: f.name,
-          from: f.name.match(/\d{4}-\d{2}-\d{2}/)?.[0] || "2026-01-01",
-          to: "2026-12-31",
-          content: f.content || ""
-        }));
-        state.activeArchiveIdx = 0;
-      }
-    
-      $("sourceInfo").textContent = `Live-Sync aktiv · ${new Date().toLocaleTimeString("de-AT")}`;
-      $("syncModal").classList.remove("open");
-      toast("Daten aus Apps Script geladen");
-      renderAll();
-    }
-    
-    // 2. Form-Submit (und optional alten btnFetchSync-Click entfernen, damit nichts doppelt läuft)
-    const syncForm = $("syncForm");
-    if (syncForm) {
-      syncForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const url = $("syncUrl").value.trim();
-        const token = $("syncToken").value.trim();
-        if (!url || !token) return toast("Bitte URL und Token eingeben");
-    
-        try {
-          await runSync(url, token);
-        } catch (err) {
-          toast(`Sync fehlgeschlagen: ${err.message || "Fehler"}`);
-        }
-      });
-    }
     const HOBBY_SPORTS = new Set(["Padel", "Bouldern", "Schwimmen"]);
     const ALL_SPORTS = ["Padel", "Bouldern", "Schwimmen", "Kraft & Dehnen"];
     const SPORT_COLORS = { Padel: "#4f8ef7", Bouldern: "#e06d3b", Schwimmen: "#2bb3a3", "Kraft & Dehnen": "#34c471" };
