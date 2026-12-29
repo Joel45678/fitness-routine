@@ -373,6 +373,72 @@
     .toast { position: fixed; top: 18px; right: 18px; z-index: 65; background: #ffffff; color: #09090b; padding: 11px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 650; opacity: 0; transform: translateY(-10px); transition: all 0.2s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none; }
+    /* Smartphone-Optimierung */
+    @media (max-width: 640px) {
+      .wrap { padding: 10px 14px; }
+      main { padding: 14px 14px calc(104px + env(safe-area-inset-bottom)); }
+      .card { padding: 15px 14px; border-radius: 16px; }
+      .banner { padding: 14px 16px; }
+    
+      /* Header kompakter halten */
+      header { position: static; } /* Oder nur .tabs sticky lassen */
+      .topbar { margin-bottom: 10px; gap: 10px; }
+      .actions .btn { padding: 7px 11px; font-size: 0.8rem; }
+    
+      /* Tabs flüssig scrollbar */
+      .tabs { width: 100%; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+    
+      /* Übungszeilen entzerren */
+      .exercise {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px 12px;
+        padding: 12px 8px;
+        margin: 4px -8px;
+      }
+      .exercise input[type="checkbox"] { width: 22px; height: 22px; }
+      .exercise > div:last-child {
+        grid-column: 2;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start;
+        margin-top: 6px;
+      }
+    
+      /* Charts & Zonen kompakter */
+      .chart-shell { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+      .chart-plot, .chart-x-labels { gap: 6px; }
+      .bar-lbl { font-size: 0.68rem; }
+      .zone-bar-wrap { height: 95px; }
+    
+      /* Sticky erste Tabellenspalte beim horizontalen Scrollen */
+      .cap-table th:first-child,
+      .cap-table td:first-child {
+        position: sticky;
+        left: 0;
+        background: var(--surface);
+        z-index: 1;
+      }
+    
+      /* Formulare & iOS Auto-Zoom Fix */
+      .field-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      input, select, textarea { font-size: 16px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    
+      /* Timer-Leiste über iPhone Home-Bar */
+      .timer-bar {
+        width: calc(100% - 28px);
+        max-width: 380px;
+        justify-content: space-between;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 <body>
