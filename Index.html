@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport · Fitness-Routine</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-2: #1a1a1f;
+      --surface-hover: #222228;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --accent-border: rgba(52, 211, 153, 0.32);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fbbf24;
+      /* Harmonized dark-UI sport palette */
+      --padel: #4f8ef7;
+      --boulder: #e06d3b;
+      --swim: #2bb3a3;
+      --balance: #34c471;
+      --other: #71717a;
+      /* Zone palette */
+      --z1: #64748b;
+      --z2: #34d399;
+      --z3: #38bdf8;
+      --z4: #f59e0b;
+      --z5: #f43f5e;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.06), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input, textarea { font: inherit; color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 24px; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #ffffff; border-color: #ffffff; color: #09090b; }
+    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { background: var(--surface-2); color: #ffffff; box-shadow: inset 0 0 0 1px var(--border-strong); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 22px 24px 104px; }
+    #tab-plan { max-width: 860px; margin: 0 auto; }
+
+    .banner {
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--accent-border);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.12), rgba(18, 18, 21, 0.92));
+    }
+    .banner.warn {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(18, 18, 21, 0.92));
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .banner strong { display: block; font-size: 1rem; letter-spacing: -0.01em; }
+    .banner span { font-size: 0.85rem; color: var(--muted); }
+    .banner.warn span { color: rgba(251, 191, 36, 0.85); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .plan-stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .grid-2 .card, .plan-stack .card { margin-bottom: 16px; }
+
+    .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .card h2, .card h3 { margin: 0; font-size: 1.04rem; font-weight: 700; letter-spacing: -0.01em; }
+    .meta { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .proxy-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+
+    /* Exercise Rows */
+    .exercise {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      padding: 14px 14px;
+      margin: 6px -14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .exercise:hover { background: var(--surface-2); border-color: var(--border); }
+    .exercise input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+    .exercise.done { opacity: 0.62; }
+    .exercise.done .ex-title { text-decoration: line-through; color: var(--muted); }
+    .ex-title { font-weight: 650; font-size: 0.96rem; }
+    .ex-desc { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+    .ex-why { font-size: 0.8rem; color: var(--accent); margin-top: 5px; }
+    .ex-dose {
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Markdown Rendered Helpers */
+    .md-rendered h1 { margin: 0 0 10px; font-size: 1.2rem; }
+    .md-rendered h2 { margin: 18px 0 8px; font-size: 1.02rem; color: var(--accent); }
+    .md-rendered p { margin: 6px 0 10px; }
+    .md-rendered ul { margin: 6px 0 12px; padding-left: 20px; }
+    .md-rendered li { margin: 5px 0; }
+    .md-rendered hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .md-rendered code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+    .md-table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+    .md-rendered table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .md-rendered th, .md-rendered td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .md-rendered th { background: var(--surface-2); font-weight: 700; }
+    .md-timer-btn { margin-left: 6px; vertical-align: middle; }
+
+    /* Week Grid */
+    .week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 960px) { .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .day-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-col.today { border-color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+    .day-name { font-size: 0.78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: #ffffff;
+      line-height: 1.25;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .pill-Padel { background: color-mix(in srgb, var(--padel) 72%, #09090b); border: 1px solid color-mix(in srgb, var(--padel) 50%, transparent); }
+    .pill-Bouldern { background: color-mix(in srgb, var(--boulder) 72%, #09090b); border: 1px solid color-mix(in srgb, var(--boulder) 50%, transparent); }
+    .pill-Schwimmen { background: color-mix(in srgb, var(--swim) 72%, #09090b); border: 1px solid color-mix(in srgb, var(--swim) 50%, transparent); }
+    .pill-Kraft-Dehnen { background: color-mix(in srgb, var(--balance) 65%, #09090b); border: 1px solid color-mix(in srgb, var(--balance) 50%, transparent); }
+    .pill-Sonstiges { background: var(--other); }
+    .pill-Plan { background: transparent; color: var(--muted); border: 1px dashed var(--border-strong); }
+
+    /* KPIs */
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; }
+    .kpi .lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.55rem; font-weight: 700; margin-top: 5px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    /* Heatmap */
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .heatmap-wrap { display: inline-flex; gap: 8px; align-items: flex-start; min-width: max-content; }
+    .heatmap-dow { display: grid; grid-template-rows: repeat(7, 14px); gap: 4px; font-size: 0.68rem; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+    .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); gap: 4px; }
+    .hm-cell { width: 14px; height: 14px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.04); cursor: pointer; transition: transform 0.1s, border-color 0.1s; }
+    .hm-cell:hover { transform: scale(1.2); border-color: #ffffff; }
+    .hm-cell.selected { outline: 2px solid #ffffff; outline-offset: 1px; }
+    .hm-inspector { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); font-size: 0.84rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag-chip { padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tag-chip.hot { border-color: var(--warn-border); color: var(--warn-text); background: var(--warn-bg); }
+
+    /* Stacked Bar Chart */
+    .chart-shell { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: stretch; height: 246px; padding-top: 8px; }
+    .chart-y-axis { position: relative; height: 196px; margin-top: 22px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .chart-plot { position: relative; height: 218px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; padding-top: 22px; }
+    .chart-gridlines { position: absolute; inset: 22px 0 0 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .chart-gridline { width: 100%; border-top: 1px dashed rgba(255, 255, 255, 0.08); height: 0; }
+    .chart-gridline:last-child { border-top: 1px solid var(--border-strong); }
+    .bar-col { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .bar-val { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 16px; line-height: 16px; }
+    .bar-stack { width: 100%; max-width: 58px; display: flex; flex-direction: column-reverse; overflow: hidden; background: transparent; }
+    .bar-seg { width: 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); transition: opacity 0.15s, height 0.25s ease; }
+    .bar-seg.dimmed { opacity: 0.16; }
+    .bar-ghost { width: 100%; max-width: 58px; height: 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+    .chart-x-labels { grid-column: 2; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+    .bar-lbl { font-size: 0.75rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 2px 6px; margin: -2px -6px; border-radius: 999px; cursor: pointer; color: var(--muted); transition: background 0.14s, color 0.14s, opacity 0.14s; }
+    .legend-item:hover { background: var(--surface-2); color: var(--text); }
+    .legend-item.inactive { opacity: 0.38; }
+    .legend-item.active-filter { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Zones Card */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+      height: 215px;
+      padding-top: 16px;
+    }
+    @media (max-width: 640px) { .zones-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; } }
+    .zone-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .zone-bar-wrap { width: 100%; max-width: 64px; height: 140px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: flex-end; overflow: hidden; }
+    .zone-bar-fill { width: 100%; transition: height 0.25s ease; }
+    .zone-lbl { font-size: 0.75rem; font-weight: 650; color: var(--muted); }
+    .zone-val { font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+
+    /* Capacity Matrix */
+    .cap-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .cap-pill { padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+    .cap-pill.blind { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+    .cap-pill.good { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .cap-table-wrap { overflow-x: auto; }
+    .cap-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    .cap-table th, .cap-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .cap-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .cap-table tbody tr { cursor: pointer; transition: background 0.14s; }
+    .cap-table tbody tr:hover { background: var(--surface-2); }
+    .cap-table tbody tr.selected { background: rgba(52, 211, 153, 0.08); box-shadow: inset 2px 0 0 var(--accent); }
+    .cap-cell { text-align: center !important; min-width: 78px; }
+    .cap-badge { display: inline-flex; align-items: center; justify-content: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 650; border: 1px solid transparent; }
+    .lvl-0 { background: rgba(255,255,255,0.03); color: var(--muted); border-color: var(--border); }
+    .lvl-1 { background: rgba(79,142,247,0.14); color: #93c5fd; border-color: rgba(79,142,247,0.3); }
+    .lvl-2 { background: rgba(52,211,153,0.16); color: var(--accent); border-color: var(--accent-border); }
+    .lvl-3 { background: rgba(52,211,153,0.30); color: #ecfdf5; border-color: rgba(52,211,153,0.55); }
+    .cap-spark-wrap { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
+    .cap-spark-svg { width: 100%; height: 84px; display: block; }
+    .subchart-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; color: var(--muted); }
+
+    .hm-delta-good { color: var(--accent); font-weight: 650; }
+    .hm-delta-warn { color: var(--warn-text); font-weight: 650; }
+
+    /* Archive */
+    .archive-item { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 10px; cursor: pointer; background: var(--surface-2); transition: border-color 0.15s, background 0.15s; }
+    .archive-item:hover, .archive-item.active { border-color: var(--accent-border); background: var(--accent-soft); }
+    pre.md-preview { background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md); font-size: 0.82rem; white-space: pre-wrap; max-height: 520px; overflow: auto; margin: 0; color: #d4d4d8; }
+
+    /* Floating Timer */
+    .timer-bar { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 35; background: rgba(24, 24, 29, 0.92); backdrop-filter: blur(16px); border: 1px solid var(--border-strong); color: #ffffff; padding: 10px 18px; border-radius: 999px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65); display: none; align-items: center; gap: 14px; }
+    .timer-bar.visible { display: flex; }
+    .timer-readout { font-variant-numeric: tabular-nums; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.02em; }
+
+    /* Modals & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); max-width: 520px; width: 100%; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); }
+    .modal h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea, .search-input { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+    .field-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+
+    .toast { position: fixed; top: 18px; right: 18px; z-index: 65; background: #ffffff; color: #09090b; padding: 11px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 650; opacity: 0; transform: translateY(-10px); transition: all 0.2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <h1>Sport · Fitness-Routine</h1>
+          <p id="sourceInfo">Lade Konfiguration aus Skript.txt...</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm" id="btnReloadData">Neu laden</button>
+          <button class="btn btn-sm" id="btnCopyPrompt">KI-Check-in kopieren</button>
+          <button class="btn btn-sm" id="btnOpenLogModal">+ Einheit loggen</button>
+          <button class="btn btn-sm btn-primary" id="btnOpenSyncModal">Apps Script Sync</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="plan" role="tab">1. Aktueller Plan</button>
+        <button class="tab" data-tab="week" role="tab">2. Wochenplanung</button>
+        <button class="tab" data-tab="stats" role="tab">3. Auswertungen</button>
+        <button class="tab" data-tab="archive" role="tab">4. Archiv</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: AKTUELLER PLAN -->
+    <section id="tab-plan">
+      <div class="banner" id="smartBanner">
+        <div>
+          <strong id="bannerTitle">n/a</strong>
+          <span id="bannerText">Noch keine Daten geladen.</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm" id="btnToggleSimRule">3×-Regel simulieren</button>
+          <button class="btn btn-sm btn-primary" id="btnFinishWorkout">Training abschließen &amp; loggen</button>
+        </div>
+      </div>
+      <div class="plan-stack md-rendered" id="planSections"></div>
+    </section>
+
+    <!-- TAB 2: WOCHENPLANUNG -->
+    <section id="tab-week" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="weekHeaderTitle">Aktuelle Woche</h2>
+          <span class="meta" id="weekCapacityLabel">n/a</span>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Platzhalter für verbleibende Tage</h3>
+          <p class="meta">Nur zur Orientierung – echte Einträge kommen über den Kurzbefehl oder „+ Einheit loggen“.</p>
+          <div class="field">
+            <label for="planDaySelect">Tag</label>
+            <select id="planDaySelect">
+              <option value="Mo">Montag</option><option value="Di">Dienstag</option><option value="Mi">Mittwoch</option>
+              <option value="Do">Donnerstag</option><option value="Fr">Freitag</option><option value="Sa">Samstag</option>
+              <option value="So" selected>Sonntag</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="planSportSelect">Geplante Einheit</label>
+            <select id="planSportSelect">
+              <option value="Kraft &amp; Dehnen">Kraft &amp; Dehnen</option><option value="Padel">Padel</option>
+              <option value="Bouldern">Bouldern</option><option value="Schwimmen">Schwimmen</option>
+              <option value="Pause">Pause / Regeneration</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnSavePlannedDay">Platzhalter speichern</button>
+        </div>
+        <div class="card">
+          <h3>Start-Prompt für Gemini</h3>
+          <p class="meta">Enthält automatisch deine letzten Einheiten aus dem Log sowie den aktuellen Planstand.</p>
+          <pre class="md-preview" id="promptPreview">n/a</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUSWERTUNGEN -->
+    <section id="tab-stats" class="hidden">
+      <div class="kpi-row" id="kpiRow"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Aktivitäts-Heatmap (letzte 26 Wochen)</h2>
+            <span class="meta" id="heatmapRangeLabel">n/a</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-sm btn-primary" id="hmModeIntensity">Intensität (Min.)</button>
+            <button class="btn btn-sm" id="hmModeSport">Sportart</button>
+          </div>
+        </div>
+        <div class="heatmap-scroll">
+          <div class="heatmap-wrap">
+            <div class="heatmap-dow"><span>Mo</span><span></span><span>Mi</span><span></span><span>Fr</span><span></span><span>So</span></div>
+            <div class="heatmap-grid" id="heatmapGrid"></div>
+          </div>
+        </div>
+        <div class="legend" id="heatmapLegend"></div>
+        <div class="hm-inspector" id="heatmapInspector"><span class="meta">Klicke auf einen Tag, um Einheiten &amp; Notizen anzuzeigen.</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Minuten pro Woche (letzte 6 Wochen)</h2>
+              <span class="meta" id="weeklyVolumeMeta">Gestapelt nach Sportart</span>
+            </div>
+            <button class="btn btn-sm" id="btnClearSportFilter" style="display:none;">Filter lösen</button>
+          </div>
+          <div class="chart-shell">
+            <div class="chart-y-axis" id="chartYAxis"></div>
+            <div class="chart-plot" id="chartPlot"><div class="chart-gridlines" id="chartGridlines"></div></div>
+            <div class="chart-x-labels" id="chartXLabels"></div>
+          </div>
+          <div class="legend" id="volumeLegend"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Herzfrequenz-Zonen (letzte 4 Wochen)</h2>
+              <span class="meta" id="zonesMeta">Minuten aus Spalten Zone 1–5</span>
+            </div>
+            <span class="proxy-badge">Z1–Z5</span>
+          </div>
+          <div class="zones-grid" id="zonesGrid"></div>
+        </div>
+      </div>
+
+      <div class="card" id="capacityCard">
+        <div class="card-header">
+          <div>
+            <h2>Kapazitäten &amp; Blind Spots (4 Wochen)</h2>
+            <span class="meta" id="capacityMeta">Zonen-Minuten (Cardio) + Session-Anker · Klick auf Zeile für 6W-Verlauf</span>
+          </div>
+          <span class="proxy-badge">Hybrid-Modell</span>
+        </div>
+        <div class="cap-summary" id="capacitySummary"></div>
+        <div class="cap-table-wrap">
+          <table class="cap-table">
+            <thead>
+              <tr>
+                <th>Bereich</th>
+                <th class="cap-cell" id="capWk0">W-3</th>
+                <th class="cap-cell" id="capWk1">W-2</th>
+                <th class="cap-cell" id="capWk2">W-1</th>
+                <th class="cap-cell" id="capWk3">Aktuell</th>
+                <th>Signal / Quelle</th>
+              </tr>
+            </thead>
+            <tbody id="capacityMatrixBody"></tbody>
+          </table>
+        </div>
+        <div class="cap-spark-wrap" id="capacitySparkBox">
+          <div class="subchart-head">
+            <span id="capacitySparkTitle">6-Wochen-Verlauf: —</span>
+            <span class="meta" id="capacitySparkHint">Zeile wählen</span>
+          </div>
+          <svg class="cap-spark-svg" id="capacitySparkSvg" viewBox="0 0 640 84"></svg>
+        </div>
+        <div class="tag-chips" id="noteTagChips"></div>
+      </div>
+
+      <div class="card" id="healthMetricsCard">
+        <div class="card-header">
+          <div>
+            <h2>Kontext &amp; Erholung (Wochenschnitt)</h2>
+            <span class="meta" id="healthMetricsMeta">Aus Tab „Health-Metrics“</span>
+          </div>
+          <span class="proxy-badge">RHR &amp; HRV</span>
+        </div>
+        <div class="cap-table-wrap">
+          <table class="cap-table">
+            <thead><tr id="healthHeadRow"><th>Kennzahl</th></tr></thead>
+            <tbody id="healthBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Notiz-Radar</h2>
+          <input type="search" id="noteFilter" class="search-input" placeholder="Filter z. B. Schulter, Hüfte..." style="max-width:240px;" />
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHIV -->
+    <section id="tab-archive" class="hidden">
+      <div class="grid-2">
+        <div class="card"><h2>Archivierte Pläne (Sport/Archiv/)</h2><div id="archiveList"></div></div>
+        <div class="card">
+          <div class="card-header"><h2 id="archiveDetailTitle">Plan-Vorschau</h2><span class="meta" id="archiveDetailStats">n/a</span></div>
+          <pre class="md-preview" id="archiveDetailContent">n/a</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="timer-bar" id="timerBar">
+    <div>
+      <div style="font-size:0.72rem;color:var(--muted)" id="timerLabel">Timer</div>
+      <div class="timer-readout" id="timerReadout">00:45</div>
+    </div>
+    <button class="btn btn-sm" id="btnTimerToggle">Pause</button>
+    <button class="btn btn-sm btn-primary" id="btnTimerStop">Stopp</button>
+  </div>
+
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal">
+      <h3>Einheit lokal loggen</h3>
+      <div class="field"><label for="logDate">Datum (YYYY-MM-DD)</label><input type="date" id="logDate" /></div>
+      <div class="field">
+        <label for="logSport">Sportart</label>
+        <select id="logSport">
+          <option value="Kraft &amp; Dehnen">Kraft &amp; Dehnen</option><option value="Padel">Padel</option>
+          <option value="Bouldern">Bouldern</option><option value="Schwimmen">Schwimmen</option>
+        </select>
+      </div>
+      <div class="field"><label for="logDuration">Dauer (Minuten)</label><input type="number" id="logDuration" value="38" min="0" max="600" /></div>
+      <div class="field">
+        <label>Zonen-Minuten (optional)</label>
+        <div class="field-grid-5">
+          <input type="number" step="0.5" id="logZ1" placeholder="Z1" />
+          <input type="number" step="0.5" id="logZ2" placeholder="Z2" />
+          <input type="number" step="0.5" id="logZ3" placeholder="Z3" />
+          <input type="number" step="0.5" id="logZ4" placeholder="Z4" />
+          <input type="number" step="0.5" id="logZ5" placeholder="Z5" />
+        </div>
+      </div>
+      <div class="field"><label for="logNote">Notiz</label><input type="text" id="logNote" placeholder="z. B. Schulter entspannt" /></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button class="btn btn-sm" data-close="logModal">Abbrechen</button>
+        <button class="btn btn-sm btn-primary" id="btnSaveLog">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <h3>Apps Script Web-App verbinden</h3>
+      <p class="meta" style="margin-bottom:12px">Lädt automatisch aus <code>./Skript.txt</code> (Format: <code>URL:...</code> und <code>Token:...</code>).</p>
+      <div class="field"><label for="syncUrl">Web-App URL (/exec)</label><input type="url" id="syncUrl" value="" /></div>
+      <div class="field"><label for="syncToken">SECRET_TOKEN</label><input type="password" id="syncToken" value="" /></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button class="btn btn-sm" data-close="syncModal">Schließen</button>
+        <button class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HOBBY_SPORTS = new Set(["Padel", "Bouldern", "Schwimmen"]);
+    const ALL_SPORTS = ["Padel", "Bouldern", "Schwimmen", "Kraft & Dehnen"];
+    const SPORT_COLORS = { Padel: "#4f8ef7", Bouldern: "#e06d3b", Schwimmen: "#2bb3a3", "Kraft & Dehnen": "#34c471" };
+
+    const ZONE_META = [
+      { key: "z1", label: "Zone 1", short: "Z1", color: "var(--z1)" },
+      { key: "z2", label: "Zone 2", short: "Z2", color: "var(--z2)" },
+      { key: "z3", label: "Zone 3", short: "Z3", color: "var(--z3)" },
+      { key: "z4", label: "Zone 4", short: "Z4", color: "var(--z4)" },
+      { key: "z5", label: "Zone 5", short: "Z5", color: "var(--z5)" }
+    ];
+
+
+    const CAPACITY_DOMAINS = [
+      {
+        key: "aerobic_base",
+        label: "Aerobic Base (Zone 2)",
+        mode: "zones_base",
+        // Z2 als Kern; nur leichter Z1-Puffer (0.1) statt 0.25 in scoreDomainForBucket
+        zoneWeights: { z1: 0.1, z2: 1.0, z3: 0.15 },
+        weights: { Schwimmen: 1.0, Padel: 0.45, Bouldern: 0.2, "Kraft & Dehnen": 0.15 },
+        thresholds: { light: 35, solid: 90, heavy: 160 }
+      },
+      {
+        key: "hiit_vo2",
+        label: "VO₂max / Zones 4–5",
+        mode: "zones_hiit",
+        zoneWeights: { z4: 1.0, z5: 1.25 },
+        weights: { Padel: 0.85, Schwimmen: 0.6, Bouldern: 0.35, "Kraft & Dehnen": 0.05 },
+        thresholds: { light: 15, solid: 40, heavy: 75 }
+      },
+      {
+        key: "strength",
+        label: "Kraft & Muskelaufbau",
+        mode: "sessions",
+        weights: { Bouldern: 1.0, "Kraft & Dehnen": 0.85, Schwimmen: 0.3, Padel: 0.2 },
+        thresholds: { light: 0.8, solid: 1.6, heavy: 2.5 }
+      },
+      {
+        key: "mobility",
+        label: "Mobility & Gelenke",
+        mode: "sessions",
+        weights: { "Kraft & Dehnen": 0.9, Schwimmen: 0.35, Padel: 0.2, Bouldern: 0.15 },
+        thresholds: { light: 0.55, solid: 1.2, heavy: 2.3 }
+      },
+      {
+        key: "stability_power",
+        label: "Stabilität, Balance & Power",
+        mode: "sessions",
+        weights: { Padel: 1.0, Bouldern: 0.85, "Kraft & Dehnen": 0.65, Schwimmen: 0.25 },
+        thresholds: { light: 0.9, solid: 1.9, heavy: 3.1 }
+      }
+    ];
+
+    const NOTE_RADAR_KEYWORDS = ["Schulter", "Hüfte", "Rücken", "Ellbogen", "Unterarm", "Knie", "Nacken", "Handgelenk"];
+
+    const EMPTY_DATA = {
+      aktueller_plan: { name: "aktueller_plan.md", validFrom: null, rawMarkdown: "", sections: [] },
+      logs: [],
+      healthMetrics: [],
+      archiv: [],
+      plannedDays: {}
+    };
+
+    const state = {
+      data: structuredClone(EMPTY_DATA),
+      loaded: false,
+      checked: {},
+      simulateThreeSports: false,
+      activeArchiveIdx: 0,
+      heatmapMode: "intensity",
+      selectedHeatmapDate: null,
+      selectedSportFilter: null,
+      selectedCapacityKey: "aerobic_base",
+      timer: { remaining: 0, running: false, interval: null, label: "" }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function parseNum(v) {
+      if (v === null || v === undefined || v === "") return 0;
+      const n = Number(String(v).replace(",", ".").trim());
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function parseOptionalNum(v) {
+      if (v === null || v === undefined || v === "") return null;
+      const n = Number(String(v).replace(",", ".").trim());
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function normalizeIsoWeekKey(raw = "") {
+      const s = String(raw || "").trim().toUpperCase();
+      const m = s.match(/^(\d{4})[-_\s]?W?0?([1-9]|[1-4][0-9]|5[0-3])$/);
+      return m ? `${m[1]}-W${String(Number(m[2])).padStart(2, "0")}` : s;
+    }
+
+    function toIsoDate(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
+    }
+
+    const todayIso = () => toIsoDate(new Date());
+    const escapeHtml = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const cleanMd = (raw = "") => raw.replace(/&nbsp;/g, " ").replace(/\r\n/g, "\n").replace(/\\([.#*_`|\-+>])/g, "$1");
+    const normalizeMarkdownTables = (md = "") => md.replace(/(\|[^\n]*\|)\n{2,}(?=\|[^\n]*\|)/g, "$1\n");
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* Markdown Rendering (ursprüngliche Version wiederhergestellt) */
+    function renderInlineMd(text = "", { withTimers = true } = {}) {
+      let s = cleanMd(text);
+      const tokens = [];
+      const stash = (html) => {
+        const key = `@@MDTOKEN${tokens.length}@@`;
+        tokens.push(html);
+        return key;
+      };
+
+      s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+      s = escapeHtml(s);
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+      if (withTimers) {
+        s = s.replace(/\b(\d{1,3})\s*Sek\.?\b/g, (match, sec) => {
+          const n = Number(sec);
+          if (!n || n > 600) return match;
+          return stash(`<button type="button" class="btn btn-sm md-timer-btn" data-timer="${n}" data-label="${escapeHtml(match)}">⏱ ${n}s</button>`);
+        });
+      }
+
+      return s.replace(/@@MDTOKEN(\d+)@@/g, (_, i) => tokens[Number(i)] || "");
+    }
+
+    const isTableSep = (line) => /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line.trim());
+    const splitTableRow = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+
+    function parseMarkdownSections(md = "", { hideStrengthSection = false } = {}) {
+      const normalized = normalizeMarkdownTables(cleanMd(md));
+      const lines = normalized.split("\n");
+      const sections = [];
+      let current = { title: "", intro: [], table: null, blocks: [], isStrength: false };
+      let i = 0;
+
+      const flushSection = () => {
+        if (current.title || current.blocks.length || current.table) {
+          if (!(hideStrengthSection && current.isStrength)) sections.push(current);
+        }
+      };
+
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line || /^---+$/.test(line)) { i++; continue; }
+
+        const h2 = line.match(/^##\s+(.*)$/);
+        const h1 = line.match(/^#\s+(.*)$/);
+        if (h1 || h2) {
+          if (h2) {
+            flushSection();
+            const title = cleanMd(h2[1].trim());
+            current = { title, intro: [], table: null, blocks: [], isStrength: /^2\.\s*Kraftteil/i.test(title) };
+          } else {
+            current.blocks.push({ type: "h1", text: cleanMd(h1[1].trim()) });
+          }
+          i++; continue;
+        }
+
+        if (line.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+          const headers = splitTableRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].trim().includes("|") && !isTableSep(lines[i])) {
+            rows.push(splitTableRow(lines[i]));
+            i++;
+          }
+          if (headers.some((h) => /übung/i.test(h))) current.table = { headers, rows };
+          else current.blocks.push({ type: "table", headers, rows });
+          continue;
+        }
+
+        if (/^[-*]\s+/.test(line)) {
+          const item = line.replace(/^[-*]\s+/, "");
+          if (!current.table && current.blocks.length === 0) current.intro.push(item);
+          else {
+            const last = current.blocks[current.blocks.length - 1];
+            if (last && last.type === "ul") last.items.push(item);
+            else current.blocks.push({ type: "ul", items: [item] });
+          }
+          i++; continue;
+        }
+
+        const para = [line];
+        i++;
+        while (
+          i < lines.length && lines[i].trim() &&
+          !/^(#{1,6}\s+|---+$|[-*]\s+)/.test(lines[i].trim()) &&
+          !(lines[i].trim().includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1]))
+        ) {
+          para.push(lines[i].trim());
+          i++;
+        }
+        const text = para.join(" ");
+        if (!current.table && current.blocks.length === 0) current.intro.push(text);
+        else current.blocks.push({ type: "p", text });
+      }
+
+      flushSection();
+      return sections;
+    }
+
+    function createExerciseRow({ id, checked, name, desc, why, dose, sec }) {
+      const row = document.createElement("div");
+      row.className = `exercise ${checked ? "done" : ""}`;
+      const timerHtml = sec ? `<button type="button" class="btn btn-sm" data-timer="${sec}" data-label="${escapeHtml(name)}">Timer ${sec}s</button>` : "";
+      row.innerHTML = `
+        <input type="checkbox" ${checked ? "checked" : ""} aria-label="${escapeHtml(name)}" />
+        <div>
+          <div class="ex-title">${renderInlineMd(name, { withTimers: false })}</div>
+          <div class="ex-desc">${renderInlineMd(desc, { withTimers: false })}</div>
+          ${why ? `<div class="ex-why">Ausgleich: ${renderInlineMd(why, { withTimers: false })}</div>` : ""}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          ${dose ? `<span class="ex-dose">${renderInlineMd(dose, { withTimers: false })}</span>` : ""}
+          ${timerHtml}
+        </div>
+      `;
+      row.querySelector("input").addEventListener("change", (e) => { state.checked[id] = e.target.checked; renderPlan(); });
+      const tBtn = row.querySelector("[data-timer]");
+      if (tBtn) tBtn.addEventListener("click", () => startTimer(Number(tBtn.dataset.timer), tBtn.dataset.label));
+      return row;
+    }
+
+    function renderMarkdownPlanCards(container, rawMd, isShort) {
+      const sections = parseMarkdownSections(rawMd, { hideStrengthSection: isShort });
+      sections.forEach((sec, secIdx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const totalEx = sec.table ? sec.table.rows.length : 0;
+        const doneEx = sec.table ? sec.table.rows.filter((_, rIdx) => !!state.checked[`md-${secIdx}-${rIdx}`]).length : 0;
+        card.innerHTML = `<div class="card-header"><h2>${escapeHtml(sec.title || "Trainingsplan")}</h2>${totalEx ? `<span class="meta">${doneEx}/${totalEx} erledigt</span>` : ""}</div>`;
+
+        if (sec.intro.length) {
+          const ul = document.createElement("ul");
+          ul.style.margin = "0 0 10px"; ul.style.paddingLeft = "18px";
+          sec.intro.forEach((line) => { const li = document.createElement("li"); li.innerHTML = renderInlineMd(line, { withTimers: false }); ul.appendChild(li); });
+          card.appendChild(ul);
+        }
+
+        if (sec.table) {
+          sec.table.rows.forEach((cells, rIdx) => {
+            const exId = `md-${secIdx}-${rIdx}`;
+            const title = cleanMd(cells[0] || "Übung");
+            const desc = cells[1] || "";
+            const dose = cleanMd(cells[2] || "");
+            const why = cells[3] || "";
+            const secVal = Number((`${dose} ${desc}`).match(/\b(\d{1,3})\s*Sek\.?/i)?.[1] || 0);
+            card.appendChild(createExerciseRow({ id: exId, checked: !!state.checked[exId], name: title, desc, why, dose, sec: secVal }));
+          });
+        }
+
+        sec.blocks.forEach((b) => {
+          if (b.type === "h1") {
+            const h = document.createElement("h1"); h.style.margin = "0 0 10px"; h.style.fontSize = "1.15rem";
+            h.innerHTML = renderInlineMd(b.text, { withTimers: false }); card.appendChild(h);
+          } else if (b.type === "p") {
+            const p = document.createElement("p"); p.className = "meta"; p.innerHTML = renderInlineMd(b.text, { withTimers: true }); card.appendChild(p);
+          } else if (b.type === "ul") {
+            const ul = document.createElement("ul"); ul.style.paddingLeft = "18px";
+            b.items.forEach((it) => { const li = document.createElement("li"); li.innerHTML = renderInlineMd(it, { withTimers: true }); ul.appendChild(li); });
+            card.appendChild(ul);
+          } else if (b.type === "table") {
+            const wrap = document.createElement("div"); wrap.className = "md-table-wrap";
+            const tbl = document.createElement("table");
+            tbl.innerHTML =
+              `<thead><tr>${b.headers.map((h) => `<th>${renderInlineMd(h, { withTimers: false })}</th>`).join("")}</tr></thead>` +
+              `<tbody>${b.rows.map((r) => `<tr>${b.headers.map((_, idx) => `<td>${renderInlineMd(r[idx] || "", { withTimers: true })}</td>`).join("")}</tr>`).join("")}</tbody>`;
+            wrap.appendChild(tbl); card.appendChild(wrap);
+          }
+        });
+
+        card.querySelectorAll("[data-timer]").forEach((btn) => btn.addEventListener("click", () => startTimer(Number(btn.dataset.timer), btn.dataset.label)));
+        container.appendChild(card);
+      });
+    }
+
+    function hobbyCountLast7Days() {
+      if (state.simulateThreeSports) return 3;
+      if (!state.data.logs.length) return null;
+      const cutoff = new Date(); cutoff.setHours(0, 0, 0, 0); cutoff.setDate(cutoff.getDate() - 7);
+      return state.data.logs.filter((r) => r.datum && new Date(r.datum.slice(0, 10)) >= cutoff && HOBBY_SPORTS.has(r.sportart)).length;
+    }
+
+    function renderPlan() {
+      const hobbyCount = hobbyCountLast7Days();
+      const banner = $("smartBanner");
+      const container = $("planSections");
+      container.innerHTML = "";
+
+      if (hobbyCount === null) {
+        banner.classList.remove("warn");
+        $("bannerTitle").textContent = "n/a";
+        $("bannerText").textContent = "Letzte 7 Tage: n/a (keine Log-Daten vorhanden).";
+      } else {
+        const isShort = hobbyCount >= 3;
+        banner.classList.toggle("warn", isShort);
+        $("bannerTitle").textContent = isShort ? "Kurz-Variante empfohlen (15 Min. Mobility)" : "Voller Ausgleichsplan empfohlen (35–40 Min.)";
+        $("bannerText").textContent = `Letzte 7 Tage: ${hobbyCount}× Hobby-Sport (3×-Regel ${isShort ? "aktiv → Kraftteil ausgeblendet" : "nicht erreicht"}).`;
+      }
+
+      const isShort = hobbyCount !== null && hobbyCount >= 3;
+      const rawMd = state.data.aktueller_plan.rawMarkdown || "";
+      if (rawMd.trim()) renderMarkdownPlanCards(container, rawMd, isShort);
+      else container.innerHTML = `<div class="card"><div class="card-header"><h2>aktueller_plan.md</h2><span class="meta">Stand: n/a</span></div><p class="meta">n/a – Kein aktueller Plan geladen.</p></div>`;
+    }
+
+    /* Timer */
+    function startTimer(seconds, label) {
+      clearInterval(state.timer.interval);
+      state.timer = { remaining: seconds, running: true, label, interval: null };
+      $("timerBar").classList.add("visible");
+      $("timerLabel").textContent = label;
+      $("btnTimerToggle").textContent = "Pause";
+      updateTimerReadout();
+      state.timer.interval = setInterval(() => {
+        if (!state.timer.running) return;
+        state.timer.remaining -= 1;
+        updateTimerReadout();
+        if (state.timer.remaining <= 0) {
+          clearInterval(state.timer.interval);
+          state.timer.running = false;
+          toast(`Timer beendet: ${label}`);
+        }
+      }, 1000);
+    }
+    function updateTimerReadout() {
+      const s = Math.max(0, state.timer.remaining);
+      $("timerReadout").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    /* Week & Prompt */
+    function buildPrompt() {
+      const validFrom = state.data.aktueller_plan.validFrom || "n/a";
+      const recent = state.data.logs.length
+        ? state.data.logs.slice(-8).map((r) => `- ${r.datum}: ${r.sportart} (${r.dauer_min}m · Z2:${r.z2}, Z4-5:${r.z4 + r.z5}) – ${r.notiz || "keine Notiz"}`).join("\n")
+        : "n/a";
+      return `Lies training_log (inkl. Zonen Z1-Z5) und aktueller_plan.md (Stand ${validFrom}).\nLetzte Einheiten:\n${recent}\n\nEntscheide: Kann aktueller_plan.md 1:1 übernommen werden oder braucht es 2–3 Anpassungen?`;
+    }
+
+    function pillClassForSport(sport) {
+      const map = { Padel: "pill-Padel", Bouldern: "pill-Bouldern", Schwimmen: "pill-Schwimmen", "Kraft & Dehnen": "pill-Kraft-Dehnen" };
+      return map[String(sport || "").trim()] || "pill-Sonstiges";
+    }
+
+    function renderWeek() {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      const labels = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+      const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+      $("weekHeaderTitle").textContent = `Woche ${toIsoDate(monday)} bis ${toIsoDate(sunday)}`;
+      let hobby = 0, entries = 0;
+
+      $("weekGrid").innerHTML = labels.map((key, i) => {
+        const d = new Date(monday); d.setDate(monday.getDate() + i);
+        const iso = toIsoDate(d);
+        const logged = state.data.logs.filter((r) => r.datum === iso);
+        entries += logged.length;
+        const pills = logged.map((r) => {
+          if (HOBBY_SPORTS.has(r.sportart)) hobby += 1;
+          return `<div class="pill ${pillClassForSport(r.sportart)}">${escapeHtml(r.sportart)} (${r.dauer_min}m)</div>`;
+        }).join("");
+        const planned = (!logged.length && state.data.plannedDays[key])
+          ? `<div class="pill pill-Plan">Geplant: ${escapeHtml(state.data.plannedDays[key])}</div>` : "";
+        return `<div class="day-col ${iso === todayIso() ? "today" : ""}"><div class="day-name">${key} · ${iso.slice(5)}</div>${pills}${planned}</div>`;
+      }).join("");
+
+      $("weekCapacityLabel").textContent = entries ? `${hobby} Hobby-Einheiten in dieser Woche` : "n/a";
+      $("promptPreview").textContent = buildPrompt();
+    }
+
+    /* Buckets & Zones Scoring */
+    function getISOWeekNumber(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      return Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) / 86400000) + 1) / 7);
+    }
+    function getISOWeekYear(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      return d.getUTCFullYear();
+    }
+    function getLastNWeekBuckets(n) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      return Array.from({ length: n }, (_, idx) => {
+        const start = new Date(monday); start.setDate(monday.getDate() - (n - 1 - idx) * 7);
+        const end = new Date(start); end.setDate(start.getDate() + 6);
+        const w = getISOWeekNumber(start), y = getISOWeekYear(start);
+        return { label: `W${w}`, isoKey: `${y}-W${String(w).padStart(2, "0")}`, start: toIsoDate(start), end: toIsoDate(end) };
+      });
+    }
+
+    function scoreDomainForBucket(domain, logsInBucket) {
+      let score = 0;
+      let zoneHits = 0;
+      let fallbackHits = 0;
+
+      logsInBucket.forEach((r) => {
+        const w = domain.weights[r.sportart] || 0;
+        if (!w) return;
+
+        // 1. Session-basierte Bereiche (Kraft, Mobility, Stabilität)
+        if (domain.mode === "sessions") {
+          const isShort = r.sportart === "Kraft & Dehnen" && /kurz|mobility/i.test(r.notiz || "");
+          score += w * (isShort ? 0.6 : 1.0);
+          return;
+        }
+
+        // 2. Zonen-basierte Bereiche (Aerobic Base & VO₂max)
+        const zSum = r.z1 + r.z2 + r.z3 + r.z4 + r.z5;
+
+        if (zSum > 0) {
+          zoneHits += 1;
+          const zw = domain.zoneWeights || {};
+          const zoneScore =
+            r.z1 * (zw.z1 || 0) +
+            r.z2 * (zw.z2 || 0) +
+            r.z3 * (zw.z3 || 0) +
+            r.z4 * (zw.z4 || 0) +
+            r.z5 * (zw.z5 || 0);
+
+          // Keine doppelte Gewichtung mit Math.max(0.5, w) mehr – Zonen-Minuten zählen direkt
+          score += zoneScore;
+          return;
+        }
+
+        // 3. Fallback, falls für diese Einheit keine Zonen erfasst wurden
+        fallbackHits += 1;
+        if (domain.mode === "zones_base") {
+          const rest = r.sportart === "Schwimmen" ? 0.85 : r.sportart === "Padel" ? 0.5 : 0.25;
+          score += r.dauer_min * rest * 0.45 * w;
+        } else if (domain.mode === "zones_hiit") {
+          const rest = r.sportart === "Padel" ? 0.7 : r.sportart === "Schwimmen" ? 0.4 : 0.2;
+          score += r.dauer_min * rest * 0.35 * w;
+        }
+      });
+
+      return { score, zoneHits, fallbackHits };
+    }
+
+    function levelFromScore(score, t) {
+      if (score <= 0.05) return { level: 0, text: "Blind Spot" };
+      if (score < t.light) return { level: 1, text: "Leicht" };
+      if (score < t.solid) return { level: 2, text: "Solide" };
+      if (score < t.heavy) return { level: 3, text: "Hoch" };
+      return { level: 3, text: "Sehr hoch" };
+    }
+
+    function renderZonesCard(logs) {
+      const last4 = getLastNWeekBuckets(4);
+      const totals = { z1: 0, z2: 0, z3: 0, z4: 0, z5: 0 };
+      logs.filter((r) => r.datum >= last4[0].start && r.datum <= last4[3].end).forEach((r) => {
+        totals.z1 += r.z1; totals.z2 += r.z2; totals.z3 += r.z3; totals.z4 += r.z4; totals.z5 += r.z5;
+      });
+      const totalMin = Object.values(totals).reduce((a, b) => a + b, 0);
+      const maxZ = Math.max(10, ...Object.values(totals));
+      $("zonesMeta").textContent = `Letzte 4 Wochen · ${totalMin.toFixed(1).replace(".", ",")} Min. in Zonen erfasst`;
+
+      $("zonesGrid").innerHTML = ZONE_META.map((z) => {
+        const val = totals[z.key];
+        return `<div class="zone-col"><div class="zone-val">${val.toFixed(1).replace(".", ",")}m</div><div class="zone-bar-wrap"><div class="zone-bar-fill" style="height:${Math.min(100, (val / maxZ) * 100)}%;background:${z.color}"></div></div><div class="zone-lbl">${z.label}</div></div>`;
+      }).join("") + (() => {
+        const share = totalMin > 0 ? (totals.z2 / totalMin) * 100 : 0;
+        return `<div class="zone-col"><div class="zone-val">${share.toFixed(0)}%</div><div class="zone-bar-wrap"><div class="zone-bar-fill" style="height:${Math.min(100, share)}%;background:var(--accent)"></div></div><div class="zone-lbl">Z2-Anteil</div></div>`;
+      })();
+    }
+
+    function renderCapacitySparkline(domain, buckets6, logs) {
+      const svg = $("capacitySparkSvg");
+      $("capacitySparkTitle").textContent = `6-Wochen-Verlauf: ${domain.label}`;
+      $("capacitySparkHint").textContent = domain.mode === "sessions" ? "Session-Score" : "Zonen-Minuten (Proxy)";
+      const series = buckets6.map((b) => scoreDomainForBucket(domain, logs.filter((r) => r.datum >= b.start && r.datum <= b.end)).score);
+      const w = 640, h = 84, padX = 28, padY = 14, maxVal = Math.max(1, ...series);
+      const xAt = (i) => padX + (i / Math.max(1, series.length - 1)) * (w - padX * 2);
+      const yAt = (v) => h - padY - (v / maxVal) * (h - padY * 2 - 10);
+      const pts = series.map((v, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(v).toFixed(1)}`).join(" ");
+      const dots = series.map((v, i) => `
+        <circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="4" fill="#34d399" />
+        <text x="${xAt(i).toFixed(1)}" y="${h - 2}" fill="#9a9aa6" font-size="10" text-anchor="middle">${buckets6[i].label}</text>
+        <text x="${xAt(i).toFixed(1)}" y="${Math.max(10, yAt(v) - 7).toFixed(1)}" fill="#f4f4f6" font-size="9.5" text-anchor="middle">${v.toFixed(1)}</text>
+      `).join("");
+      svg.innerHTML = `<line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.12)" /><path d="${pts}" fill="none" stroke="#34d399" stroke-width="2.2" />${dots}`;
+    }
+
+    function renderBodyProxy(logs) {
+      const buckets6 = getLastNWeekBuckets(6), last4 = buckets6.slice(-4);
+      last4.forEach((b, i) => { const th = $(`capWk${i}`); if (th) th.textContent = b.label; });
+
+      if (!logs.length) {
+        $("capacitySummary").innerHTML = `<span class="cap-pill">Keine Log-Daten</span>`;
+        $("capacityMatrixBody").innerHTML = CAPACITY_DOMAINS.map((d) => `<tr><td>${escapeHtml(d.label)}</td><td class="cap-cell"><span class="cap-badge lvl-0">n/a</span></td><td class="cap-cell"><span class="cap-badge lvl-0">n/a</span></td><td class="cap-cell"><span class="cap-badge lvl-0">n/a</span></td><td class="cap-cell"><span class="cap-badge lvl-0">n/a</span></td><td class="meta">n/a</td></tr>`).join("");
+        $("capacitySparkSvg").innerHTML = ""; $("noteTagChips").innerHTML = "";
+        return;
+      }
+
+      const blindSpots = [];
+      const activeDomain = CAPACITY_DOMAINS.find((d) => d.key === state.selectedCapacityKey) || CAPACITY_DOMAINS[0];
+
+      $("capacityMatrixBody").innerHTML = CAPACITY_DOMAINS.map((domain) => {
+        let total4W = 0, hits = 0;
+        const cells = last4.map((b) => {
+          const { score, zoneHits } = scoreDomainForBucket(domain, logs.filter((r) => r.datum >= b.start && r.datum <= b.end));
+          total4W += score; hits += zoneHits;
+          const st = levelFromScore(score, domain.thresholds);
+          return `<td class="cap-cell"><span class="cap-badge lvl-${st.level}" title="Score: ${score.toFixed(1)}">${st.text}</span></td>`;
+        }).join("");
+        if (total4W <= 0.05) blindSpots.push(domain.label);
+        const signal = domain.mode === "sessions" ? "Sessions (Proxy)" : (hits > 0 ? `Zonen (${hits}×)` : "Proxy (ohne Zonen)");
+        return `<tr class="${domain.key === activeDomain.key ? "selected" : ""}" data-cap-key="${domain.key}"><td><strong>${escapeHtml(domain.label)}</strong></td>${cells}<td class="meta">${escapeHtml(signal)}</td></tr>`;
+      }).join("");
+
+      $("capacitySummary").innerHTML = blindSpots.length
+        ? blindSpots.map((b) => `<span class="cap-pill blind">Blind Spot (4W): ${escapeHtml(b)}</span>`).join("")
+        : `<span class="cap-pill good">Alle 5 Bereiche in 4W abgedeckt</span>`;
+
+      document.querySelectorAll("tr[data-cap-key]").forEach((tr) => tr.addEventListener("click", () => {
+        state.selectedCapacityKey = tr.dataset.capKey;
+        renderBodyProxy(logs);
+      }));
+
+      renderCapacitySparkline(activeDomain, buckets6, logs);
+      const counts = NOTE_RADAR_KEYWORDS.map((kw) => ({ kw, n: logs.filter((r) => (r.notiz || "").toLowerCase().includes(kw.toLowerCase())).length })).filter((x) => x.n > 0);
+      $("noteTagChips").innerHTML = counts.length ? counts.map((x) => `<span class="tag-chip hot">Notiz-Radar: ${escapeHtml(x.kw)} (${x.n}×)</span>`).join("") : `<span class="tag-chip">Keine Körper-/Schmerz-Tags in Notizen erkannt</span>`;
+    }
+
+    function renderHealthMetrics(metrics = [], buckets = getLastNWeekBuckets(6)) {
+      $("healthHeadRow").innerHTML = `<th>Kennzahl</th>` + buckets.map((b) => `<th class="cap-cell">${escapeHtml(b.label)}</th>`).join("") + `<th class="cap-cell">Ø (4W)</th>`;
+      if (!metrics.length) {
+        $("healthBody").innerHTML = `<tr><td><strong>Ruheherzfrequenz</strong></td>${buckets.map(() => `<td class="cap-cell meta">—</td>`).join("")}<td class="cap-cell meta">n/a</td></tr><tr><td><strong>HRV</strong></td>${buckets.map(() => `<td class="cap-cell meta">—</td>`).join("")}<td class="cap-cell meta">n/a</td></tr>`;
+        return;
+      }
+      const byWeek = new Map(metrics.map((m) => [normalizeIsoWeekKey(m.woche || m.datum || ""), { rhr: parseOptionalNum(m.rhr ?? m.ruheherzfrequenz), hrv: parseOptionalNum(m.hrv) }]));
+      const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+      const last4 = buckets.slice(-4);
+      const rhrBase = avg(last4.map((b) => byWeek.get(b.isoKey)?.rhr).filter((v) => v !== null && v !== undefined));
+      const hrvBase = avg(last4.map((b) => byWeek.get(b.isoKey)?.hrv).filter((v) => v !== null && v !== undefined));
+      const fmt = (val, base, unit, lowerBetter) => {
+        if (val === null || val === undefined) return `<td class="cap-cell meta">—</td>`;
+        let d = "";
+        if (base !== null) {
+          const diff = val - base;
+          if (Math.abs(diff) >= (lowerBetter ? 3 : 5)) {
+            const good = lowerBetter ? diff < 0 : diff > 0;
+            d = ` <span class="${good ? "hm-delta-good" : "hm-delta-warn"}">${diff > 0 ? "↑ +" : "↓ "}${diff.toFixed(0)}</span>`;
+          }
+        }
+        return `<td class="cap-cell">${val.toFixed(0)} ${unit}${d}</td>`;
+      };
+      $("healthBody").innerHTML = `
+        <tr><td><strong>Ruheherzfrequenz</strong></td>${buckets.map((b) => fmt(byWeek.get(b.isoKey)?.rhr, rhrBase, "bpm", true)).join("")}<td class="cap-cell meta">${rhrBase !== null ? `${rhrBase.toFixed(1)} bpm` : "n/a"}</td></tr>
+        <tr><td><strong>HRV</strong></td>${buckets.map((b) => fmt(byWeek.get(b.isoKey)?.hrv, hrvBase, "ms", false)).join("")}<td class="cap-cell meta">${hrvBase !== null ? `${hrvBase.toFixed(0)} ms` : "n/a"}</td></tr>
+      `;
+    }
+
+    function renderHeatmap(logsByDate) {
+      const weeks = 26, today = new Date(); today.setHours(0, 0, 0, 0);
+      const endMonday = new Date(today); endMonday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      const startDate = new Date(endMonday); startDate.setDate(endMonday.getDate() - (weeks - 1) * 7);
+      const endDate = new Date(endMonday); endDate.setDate(endMonday.getDate() + 6);
+      $("heatmapRangeLabel").textContent = `${toIsoDate(startDate)} – ${toIsoDate(endDate)}`;
+      const intensityColors = ["rgba(255,255,255,0.05)", "rgba(52,211,153,0.25)", "rgba(52,211,153,0.5)", "rgba(52,211,153,0.75)", "#34d399"];
+      const grid = $("heatmapGrid"); grid.innerHTML = "";
+      for (let i = 0; i < weeks * 7; i++) {
+        const d = new Date(startDate); d.setDate(startDate.getDate() + i);
+        const iso = toIsoDate(d), entries = logsByDate.get(iso) || [];
+        const mins = entries.reduce((a, r) => a + r.dauer_min, 0);
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `hm-cell ${state.selectedHeatmapDate === iso ? "selected" : ""}`;
+        if (!entries.length) cell.style.background = intensityColors[0];
+        else if (state.heatmapMode === "sport") {
+          const top = Object.entries(entries.reduce((acc, e) => (acc[e.sportart] = (acc[e.sportart] || 0) + (e.dauer_min || 1), acc), {})).sort((a, b) => b[1] - a[1])[0][0];
+          cell.style.background = SPORT_COLORS[top] || "var(--other)";
+        } else cell.style.background = intensityColors[mins >= 90 ? 4 : mins >= 60 ? 3 : mins >= 30 ? 2 : 1];
+        cell.title = entries.length ? `${iso}: ${entries.map((e) => `${e.sportart} (${e.dauer_min}m)`).join(", ")}` : `${iso}: Keine Einheit`;
+        cell.addEventListener("click", () => {
+          state.selectedHeatmapDate = iso;
+          renderHeatmap(logsByDate);
+          $("heatmapInspector").innerHTML = entries.length
+            ? `<div><strong>${escapeHtml(iso)}</strong> · <span class="meta">${mins} Min.</span><div class="meta">${entries.map((e) => `${escapeHtml(e.sportart)} (${e.dauer_min}m · Z2:${e.z2}, Z4-5:${e.z4 + e.z5}${e.notiz ? ` · ${escapeHtml(e.notiz)}` : ""})`).join(" · ")}</div></div>`
+            : `<strong>${escapeHtml(iso)}</strong><span class="meta">Keine Einheit geloggt.</span>`;
+        });
+        grid.appendChild(cell);
+      }
+      $("heatmapLegend").innerHTML = state.heatmapMode === "sport"
+        ? ALL_SPORTS.map((sp) => `<span><i style="background:${SPORT_COLORS[sp]}"></i>${escapeHtml(sp)}</span>`).join("")
+        : `<span><i style="background:rgba(255,255,255,0.05)"></i> 0m</span><span><i style="background:rgba(52,211,153,0.25)"></i> &lt;30m</span><span><i style="background:rgba(52,211,153,0.5)"></i> 30–59m</span><span><i style="background:rgba(52,211,153,0.75)"></i> 60–89m</span><span><i style="background:#34d399"></i> 90m+</span>`;
+    }
+
+    function renderWeeklyVolumeChart(logs, buckets) {
+      const active = state.selectedSportFilter;
+      $("btnClearSportFilter").style.display = active ? "inline-flex" : "none";
+      const sums = buckets.map((b) => {
+        const obj = { label: b.label, total: 0 };
+        ALL_SPORTS.forEach((s) => {
+          const v = logs.filter((r) => r.sportart === s && r.datum >= b.start && r.datum <= b.end).reduce((a, x) => a + x.dauer_min, 0);
+          obj[s] = v; obj.total += v;
+        });
+        return obj;
+      });
+      const yMax = Math.ceil(Math.max(120, ...sums.map((s) => s.total)) / 60) * 60;
+      $("chartYAxis").innerHTML = [yMax, Math.round(yMax * 0.66), Math.round(yMax * 0.33), 0].map((t) => `<span>${t}m</span>`).join("");
+      $("chartGridlines").innerHTML = [0, 1, 2, 3].map(() => `<div class="chart-gridline"></div>`).join("");
+      const plot = $("chartPlot"); plot.querySelectorAll(".bar-col").forEach((n) => n.remove());
+      const xLabels = $("chartXLabels"); xLabels.innerHTML = "";
+      sums.forEach((s) => {
+        const col = document.createElement("div"); col.className = "bar-col";
+        const val = document.createElement("div"); val.className = "bar-val";
+        const shown = active ? s[active] : s.total;
+        val.textContent = shown > 0 ? `${shown}m` : "—";
+        col.appendChild(val);
+        if (!s.total) { const g = document.createElement("div"); g.className = "bar-ghost"; col.appendChild(g); }
+        else {
+          const stack = document.createElement("div"); stack.className = "bar-stack";
+          ALL_SPORTS.forEach((sp) => {
+            if (!s[sp]) return;
+            const seg = document.createElement("div"); seg.className = `bar-seg ${active && active !== sp ? "dimmed" : ""}`;
+            seg.style.height = `${Math.max(3, (s[sp] / yMax) * 196)}px`; seg.style.background = SPORT_COLORS[sp];
+            stack.appendChild(seg);
+          });
+          col.appendChild(stack);
+        }
+        plot.appendChild(col);
+        const lbl = document.createElement("div"); lbl.className = "bar-lbl"; lbl.textContent = s.label; xLabels.appendChild(lbl);
+      });
+      $("volumeLegend").innerHTML = ALL_SPORTS.map((sp) => `<button type="button" class="legend-item ${active === sp ? "active-filter" : active ? "inactive" : ""}" data-sport="${escapeHtml(sp)}"><i style="background:${SPORT_COLORS[sp]}"></i>${escapeHtml(sp)}</button>`).join("");
+      document.querySelectorAll("#volumeLegend [data-sport]").forEach((btn) => btn.addEventListener("click", () => {
+        state.selectedSportFilter = state.selectedSportFilter === btn.dataset.sport ? null : btn.dataset.sport;
+        renderWeeklyVolumeChart(logs, buckets);
+      }));
+    }
+
+    function avgGapDaysInWindow(logs, startIso, endIso) {
+      const days = Array.from(new Set(logs.filter((r) => r.datum >= startIso && r.datum <= endIso).map((r) => {
+        const m = r.datum.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+      }).filter((v) => v !== null))).sort((a, b) => a - b);
+      if (days.length < 2) return { avg: null, count: days.length };
+      let sum = 0;
+      for (let i = 1; i < days.length; i++) sum += (days[i] - days[i - 1]) / 86400000;
+      return { avg: sum / (days.length - 1), count: days.length };
+    }
+    const formatGapDays = (v) => (typeof v === "number" && Number.isFinite(v) ? `${v.toFixed(1).replace(".", ",")} d` : "n/a");
+
+    function renderNotes() {
+      const q = ($("noteFilter").value || "").trim().toLowerCase();
+      const rows = state.data.logs.filter((r) => r.notiz && (!q || r.notiz.toLowerCase().includes(q) || r.sportart.toLowerCase().includes(q))).slice().reverse();
+      $("notesList").innerHTML = rows.length
+        ? rows.map((r) => `<div class="exercise" style="grid-template-columns:1fr auto;"><div><strong>${escapeHtml(r.datum)}</strong> · ${escapeHtml(r.sportart)}<div class="ex-desc">${escapeHtml(r.notiz)}</div></div><span class="ex-dose">${r.dauer_min} Min.</span></div>`).join("")
+        : `<p class="meta">Keine passenden Notizen.</p>`;
+    }
+
+    function renderArchive() {
+      const list = $("archiveList");
+      if (!state.data.archiv.length) {
+        list.innerHTML = `<p class="meta">n/a – Keine archivierten Pläne vorhanden.</p>`;
+        $("archiveDetailTitle").textContent = "Plan-Vorschau"; $("archiveDetailStats").textContent = "n/a"; $("archiveDetailContent").textContent = "n/a";
+        return;
+      }
+      list.innerHTML = state.data.archiv.map((item, idx) => {
+        const count = item.from && item.to ? state.data.logs.filter((r) => r.sportart === "Kraft & Dehnen" && r.datum >= item.from && r.datum <= item.to).length : "n/a";
+        return `<div class="archive-item ${idx === state.activeArchiveIdx ? "active" : ""}" data-idx="${idx}"><strong>${escapeHtml(item.name)}</strong><div class="meta">Gültig: ${escapeHtml(item.from || "n/a")} bis ${escapeHtml(item.to || "n/a")} · ${count}× Ausgleich geloggt</div></div>`;
+      }).join("");
+      list.querySelectorAll("[data-idx]").forEach((el) => el.addEventListener("click", () => { state.activeArchiveIdx = Number(el.dataset.idx); renderArchive(); }));
+      const active = state.data.archiv[state.activeArchiveIdx];
+      $("archiveDetailTitle").textContent = active?.name || "n/a";
+      $("archiveDetailStats").textContent = active?.from && active?.to ? `${active.from} – ${active.to}` : "n/a";
+      $("archiveDetailContent").textContent = active?.content || "n/a";
+    }
+
+    function renderStats() {
+      const logs = state.data.logs;
+      const byDate = new Map();
+      logs.forEach((r) => { if (!r.datum) return; if (!byDate.has(r.datum)) byDate.set(r.datum, []); byDate.get(r.datum).push(r); });
+      const buckets = getLastNWeekBuckets(6);
+      const nowUtc = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+      const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
+      const curGap = avgGapDaysInWindow(logs, fmt(nowUtc - 27 * 86400000), fmt(nowUtc));
+      const prevGap = avgGapDaysInWindow(logs, fmt(nowUtc - 55 * 86400000), fmt(nowUtc - 28 * 86400000));
+      const totalMin = logs.reduce((a, b) => a + b.dauer_min, 0);
+      const totalZ2 = logs.reduce((a, b) => a + b.z2, 0);
+      const totalHiit = logs.reduce((a, b) => a + b.z4 + b.z5, 0);
+      const balanceCount = logs.filter((r) => r.sportart === "Kraft & Dehnen").length;
+
+      $("kpiRow").innerHTML = `
+        <div class="kpi"><div class="lbl">Ø Abstand (4W)</div><div class="val">${formatGapDays(curGap.avg)}</div><div class="sub">Vorher: ${formatGapDays(prevGap.avg)} · ${curGap.count} Tage</div></div>
+        <div class="kpi"><div class="lbl">Gesamtvolumen</div><div class="val">${totalMin} Min.</div><div class="sub">${logs.length} Einheiten · ${byDate.size} Tage</div></div>
+        <div class="kpi"><div class="lbl">Zone 2 (Base)</div><div class="val">${totalZ2.toFixed(1).replace(".", ",")}m</div><div class="sub">Zones 4–5: ${totalHiit.toFixed(1).replace(".", ",")}m</div></div>
+        <div class="kpi"><div class="lbl">Ausgleichs-Einheiten</div><div class="val">${balanceCount}</div><div class="sub">Kraft &amp; Dehnen</div></div>
+      `;
+      renderHeatmap(byDate);
+      renderWeeklyVolumeChart(logs, buckets);
+      renderZonesCard(logs);
+      renderBodyProxy(logs);
+      renderHealthMetrics(state.data.healthMetrics, buckets);
+      renderNotes();
+    }
+
+    function renderAll() { renderPlan(); renderWeek(); renderStats(); renderArchive(); }
+
+    function parseSkriptConfig(text) {
+      return { url: text.match(/URL:(\S+)/i)?.[1]?.trim() || "", token: text.match(/Token:(\S+)/i)?.[1]?.trim() || "" };
+    }
+
+    async function fetchFromAppsScript(url, token) {
+      const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Fehler");
+      const liveData = json.data ?? json;
+      const rows = Array.isArray(liveData.log) ? liveData.log : (liveData.training_log?.rows || []);
+      state.data.logs = rows.map((r) => ({
+        datum: r.datum ? String(r.datum).slice(0, 10) : "",
+        sportart: r.sportart || "Sonstiges",
+        dauer_min: parseNum(r.dauer_min),
+        z1: parseNum(r.zone1 ?? r.z1),
+        z2: parseNum(r.zone2 ?? r.z2),
+        z3: parseNum(r.zone3 ?? r.z3),
+        z4: parseNum(r.zone4 ?? r.z4),
+        z5: parseNum(r.zone5 ?? r.z5),
+        notiz: r.notiz || ""
+      }));
+      state.data.healthMetrics = Array.isArray(liveData.health_metrics) ? liveData.health_metrics : [];
+      if (liveData.aktueller_plan?.content) {
+        state.data.aktueller_plan.rawMarkdown = cleanMd(liveData.aktueller_plan.content);
+        state.data.aktueller_plan.validFrom = state.data.aktueller_plan.rawMarkdown.match(/\d{4}-\d{2}-\d{2}/)?.[0] || null;
+      } else {
+        state.data.aktueller_plan.rawMarkdown = "";
+        state.data.aktueller_plan.validFrom = null;
+      }
+      state.data.archiv = Array.isArray(liveData.archiv)
+        ? liveData.archiv.map((f) => ({ name: f.name, from: f.name?.match(/\d{4}-\d{2}-\d{2}/)?.[0] || null, to: f.to || todayIso(), content: cleanMd(f.content || "") }))
+        : [];
+      state.activeArchiveIdx = 0;
+      state.loaded = true;
+      $("sourceInfo").textContent = `Live-Sync aktiv · ${new Date().toLocaleTimeString("de-AT")}`;
+      renderAll();
+    }
+
+    async function autoLoadData() {
+      $("sourceInfo").textContent = "Lade Skript.txt...";
+      try {
+        const cfgRes = await fetch("./Skript.txt", { cache: "no-store" });
+        if (!cfgRes.ok) throw new Error("Skript.txt nicht gefunden");
+        const { url, token } = parseSkriptConfig(await cfgRes.text());
+        if (!url || !token) throw new Error("URL oder Token fehlt");
+        $("syncUrl").value = url; $("syncToken").value = token;
+        await fetchFromAppsScript(url, token);
+        toast("Live-Daten geladen");
+      } catch (err) {
+        state.loaded = false;
+        state.data = structuredClone(EMPTY_DATA);
+        $("sourceInfo").textContent = `Keine Live-Daten (n/a) · ${err.message}`;
+        renderAll();
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["plan", "week", "stats", "archive"].forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab));
+    }));
+
+    $("hmModeIntensity").addEventListener("click", () => { state.heatmapMode = "intensity"; $("hmModeIntensity").classList.add("btn-primary"); $("hmModeSport").classList.remove("btn-primary"); renderStats(); });
+    $("hmModeSport").addEventListener("click", () => { state.heatmapMode = "sport"; $("hmModeSport").classList.add("btn-primary"); $("hmModeIntensity").classList.remove("btn-primary"); renderStats(); });
+    $("btnClearSportFilter").addEventListener("click", () => { state.selectedSportFilter = null; renderStats(); });
+    $("btnReloadData").addEventListener("click", autoLoadData);
+    $("btnToggleSimRule").addEventListener("click", () => { state.simulateThreeSports = !state.simulateThreeSports; renderPlan(); });
+    $("btnCopyPrompt").addEventListener("click", async () => { await navigator.clipboard.writeText(buildPrompt()); toast("KI-Check-in kopiert"); });
+    $("btnOpenLogModal").addEventListener("click", () => { $("logDate").value = todayIso(); $("logModal").classList.add("open"); });
+    $("btnFinishWorkout").addEventListener("click", () => { $("logDate").value = todayIso(); $("logSport").value = "Kraft & Dehnen"; $("logModal").classList.add("open"); });
+    $("btnOpenSyncModal").addEventListener("click", () => $("syncModal").classList.add("open"));
+    document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open")));
+    $("noteFilter").addEventListener("input", renderNotes);
+    $("btnSavePlannedDay").addEventListener("click", () => { state.data.plannedDays[$("planDaySelect").value] = $("planSportSelect").value; toast("Platzhalter aktualisiert"); renderWeek(); });
+    $("btnTimerToggle").addEventListener("click", () => { state.timer.running = !state.timer.running; $("btnTimerToggle").textContent = state.timer.running ? "Pause" : "Weiter"; });
+    $("btnTimerStop").addEventListener("click", () => { clearInterval(state.timer.interval); state.timer.running = false; $("timerBar").classList.remove("visible"); });
+
+    $("btnSaveLog").addEventListener("click", async () => {
+      const entry = {
+        datum: $("logDate").value || todayIso(),
+        sportart: $("logSport").value,
+        dauer_min: parseNum($("logDuration").value),
+        z1: parseNum($("logZ1").value),
+        z2: parseNum($("logZ2").value),
+        z3: parseNum($("logZ3").value),
+        z4: parseNum($("logZ4").value),
+        z5: parseNum($("logZ5").value),
+        notiz: $("logNote").value.trim()
+      };
+      const url = $("syncUrl").value.trim(), token = $("syncToken").value.trim();
+      try {
+        if (url && token) {
+          await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token, ...entry, dauer: entry.dauer_min }) });
+          $("logModal").classList.remove("open");
+          await fetchFromAppsScript(url, token);
+        } else {
+          state.data.logs.push(entry); $("logModal").classList.remove("open"); renderAll();
+        }
+        toast("Einheit gespeichert");
+      } catch (err) {
+        toast(`Speichern fehlgeschlagen: ${err.message}`);
+      }
+    });
+
+    $("btnFetchSync").addEventListener("click", async () => {
+      try {
+        await fetchFromAppsScript($("syncUrl").value.trim(), $("syncToken").value.trim());
+        $("syncModal").classList.remove("open");
+        toast("Daten geladen");
+      } catch (err) {
+        toast(`Sync fehlgeschlagen: ${err.message}`);
+      }
+    });
+
+    renderAll();
+    autoLoadData();
+  </script>
+</body>
+</html>
