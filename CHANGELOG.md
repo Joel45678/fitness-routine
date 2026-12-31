@@ -1,5 +1,8 @@
 # Changelog – Sport-Dashboard
 
+## 2026-12-31 (3.1 Automatische Wochenvorschläge)
+- **3.1 Tab 2 „Wochenplanung“ – Automatische Trainingsvorschläge** (`isIntensiveSession()`, `analyzeTrainingHistory()`, `buildWeeklySuggestions()`, `renderWeek()`, `#weekSuggestionsCard`): Statisches Platzhalter-Formular (`#planDaySelect`/`#planSportSelect`/`#btnSavePlannedDay`) komplett durch eine kompakte, datengetriebene Übersicht für die verbleibenden Tage der Woche ersetzt (Basis: 4–6W Historie, harter ≥ 1-Ruhetag-Puffer zwischen intensiven Einheiten inkl. Vorwoche, `Mobility kurz` bei hoher Wochenlast, kein Back-to-Back-Balance, neutraler Fallback ohne Log-Daten). `buildPrompt()` und alle übrigen Tabs bleiben unberührt.
+
 ## 2026-12-31 (2.4 Floating-Pill Tab-Bar)
 - **2.4 Floating-Pill Mobile-Tab-Bar** (`@media (max-width: 720px)`, `.tabs`, `.tab`, `.tab.active`): Schwebende Kapsel (`border-radius: 999px`, `width: min(calc(100% - 28px), 380px)`, `bottom: calc(14px + env(safe-area-inset-bottom))`, `backdrop-filter: blur(18px) saturate(150%)`, Schatten), aktiver Tab als Pill hervorgehoben; `main`-Padding unten auf `96px` und `.timer-bar`-Offset auf `80px` (+ `safe-area-inset-bottom`) nachgezogen.
 

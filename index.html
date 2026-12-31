@@ -278,6 +278,40 @@
     .pill-Sonstiges { background: var(--other); }
     .pill-Plan { background: transparent; color: var(--muted); border: 1px dashed var(--border-strong); }
 
+    /* Weekly Suggestions (Tab 2) */
+    .ws-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .ws-chip { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .ws-chip.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .ws-list { display: flex; flex-direction: column; gap: 8px; }
+    .ws-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 4px 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-items: start;
+    }
+    .ws-day { font-size: 0.78rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .ws-day.today { color: #ffffff; }
+    .ws-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ws-slot-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ws-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--other); }
+    .ws-slot { font-size: 0.86rem; font-weight: 650; color: var(--text); }
+    .ws-buffer { padding: 2px 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; border: 1px solid var(--border-strong); color: var(--muted); background: rgba(255, 255, 255, 0.04); }
+    .ws-reason { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .ws-fallback {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .ws-fallback strong { color: var(--text); display: block; margin-bottom: 4px; }
+
     /* KPIs */
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; }
@@ -531,6 +565,7 @@
       .bar-lbl { font-size: 0.68rem; }
       .zone-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
       .zone-week-bars { gap: 5px; height: 76px; }
+      .ws-row { grid-template-columns: 1fr; gap: 4px; }
 
       .cap-table th:first-child,
       .cap-table td:first-child {
@@ -664,26 +699,15 @@
         <div class="week-grid" id="weekGrid"></div>
       </div>
       <div class="grid-2">
-        <div class="card">
-          <h3>Platzhalter für verbleibende Tage</h3>
-          <p class="meta">Nur zur Orientierung – echte Einträge kommen über den Kurzbefehl oder „+ Einheit loggen“.</p>
-          <div class="field">
-            <label for="planDaySelect">Tag</label>
-            <select id="planDaySelect">
-              <option value="Mo">Montag</option><option value="Di">Dienstag</option><option value="Mi">Mittwoch</option>
-              <option value="Do">Donnerstag</option><option value="Fr">Freitag</option><option value="Sa">Samstag</option>
-              <option value="So" selected>Sonntag</option>
-            </select>
+        <div class="card" id="weekSuggestionsCard">
+          <div class="card-header">
+            <div>
+              <h3>Automatischer Wochenvorschlag</h3>
+              <p class="meta">Mind. 1 Ruhetag Abstand zwischen intensiven Einheiten · inkl. Mobility-Option bei hoher Last.</p>
+            </div>
+            <span class="proxy-badge" id="weekSuggestBadge">4–6W Historie</span>
           </div>
-          <div class="field">
-            <label for="planSportSelect">Geplante Einheit</label>
-            <select id="planSportSelect">
-              <option value="Kraft &amp; Dehnen">Kraft &amp; Dehnen</option><option value="Padel">Padel</option>
-              <option value="Bouldern">Bouldern</option><option value="Schwimmen">Schwimmen</option>
-              <option value="Pause">Pause / Regeneration</option>
-            </select>
-          </div>
-          <button class="btn btn-primary btn-sm" id="btnSavePlannedDay">Platzhalter speichern</button>
+          <div id="weekSuggestionsBody"></div>
         </div>
         <div class="card">
           <h3>Start-Prompt für Gemini</h3>
@@ -1253,29 +1277,329 @@
       return map[String(sport || "").trim()] || "pill-Sonstiges";
     }
 
+    function addDaysIso(iso, delta) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return iso;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + delta);
+      return toIsoDate(d);
+    }
+
+    function diffDaysIso(aIso, bIso) {
+      const am = String(aIso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const bm = String(bIso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!am || !bm) return null;
+      return Math.round((Date.UTC(Number(am[1]), Number(am[2]) - 1, Number(am[3])) - Date.UTC(Number(bm[1]), Number(bm[2]) - 1, Number(bm[3]))) / 86400000);
+    }
+
+    function isIntensiveSession(entry) {
+      if (!entry) return false;
+      if (entry.sportart === "Padel" || entry.sportart === "Bouldern") return true;
+      if ((entry.z4 + entry.z5) >= 10) return true;
+      if (entry.sportart !== "Kraft & Dehnen" && entry.dauer_min >= 75) return true;
+      return false;
+    }
+
+    function analyzeTrainingHistory(logs, weekStartIso, weekEndIso, todayStr) {
+      const last4Start = addDaysIso(todayStr, -27);
+      const last6Start = addDaysIso(todayStr, -41);
+      const datedLogs = logs.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.datum || ""));
+      const logsUpToToday = datedLogs.filter((r) => r.datum <= todayStr);
+      const logs4 = logsUpToToday.filter((r) => r.datum >= last4Start);
+      const logs6 = logsUpToToday.filter((r) => r.datum >= last6Start);
+      const currentWeekLogs = datedLogs.filter((r) => r.datum >= weekStartIso && r.datum <= weekEndIso);
+
+      const counts4 = { Padel: 0, Bouldern: 0, Schwimmen: 0, "Kraft & Dehnen": 0 };
+      const lastBySport = {};
+      const intensiveDates = new Set();
+      let z2Last4 = 0, hiitLast4 = 0, minsLast4 = 0;
+      let lastIntensiveDate = null;
+
+      logs4.forEach((r) => {
+        if (r.sportart in counts4) counts4[r.sportart] += 1;
+        z2Last4 += r.z2;
+        hiitLast4 += r.z4 + r.z5;
+        minsLast4 += r.dauer_min;
+      });
+
+      logsUpToToday.forEach((r) => {
+        if (!lastBySport[r.sportart] || r.datum > lastBySport[r.sportart]) lastBySport[r.sportart] = r.datum;
+        if (isIntensiveSession(r) && (!lastIntensiveDate || r.datum > lastIntensiveDate)) lastIntensiveDate = r.datum;
+      });
+
+      datedLogs.forEach((r) => {
+        if (isIntensiveSession(r)) intensiveDates.add(r.datum);
+      });
+
+      const currentWeekMin = currentWeekLogs.reduce((a, r) => a + r.dauer_min, 0);
+      const currentWeekHobbyCount = currentWeekLogs.filter((r) => HOBBY_SPORTS.has(r.sportart)).length;
+      const currentWeekBalanceCount = currentWeekLogs.filter((r) => r.sportart === "Kraft & Dehnen").length;
+      const currentWeekIntensiveCount = currentWeekLogs.filter(isIntensiveSession).length;
+      const avgWeekMin = Math.round(minsLast4 / 4);
+      const highWeekLoad = currentWeekMin >= 180 || (avgWeekMin >= 90 && currentWeekMin >= avgWeekMin * 1.15) || currentWeekHobbyCount >= 3;
+
+      return {
+        hasData: logs6.length > 0,
+        logs4Count: logs4.length,
+        logs6Count: logs6.length,
+        counts4,
+        lastBySport,
+        z2Last4,
+        hiitLast4,
+        avgWeekMin,
+        currentWeekMin,
+        currentWeekHobbyCount,
+        currentWeekBalanceCount,
+        currentWeekIntensiveCount,
+        highWeekLoad,
+        lastIntensiveDate,
+        daysSinceIntensive: lastIntensiveDate ? diffDaysIso(todayStr, lastIntensiveDate) : null,
+        intensiveDates
+      };
+    }
+
+    function formatDaysAgo(days) {
+      if (days === null || days === undefined) return "keine in der Historie";
+      if (days <= 0) return "heute";
+      if (days === 1) return "gestern";
+      return `vor ${days} Tagen`;
+    }
+
+    function buildWeeklySuggestions(logs, weekDays, todayStr) {
+      const weekStartIso = weekDays[0].iso;
+      const weekEndIso = weekDays[weekDays.length - 1].iso;
+      const history = analyzeTrainingHistory(logs, weekStartIso, weekEndIso, todayStr);
+      const loggedByDate = new Map();
+      logs.forEach((r) => {
+        if (!r.datum) return;
+        if (!loggedByDate.has(r.datum)) loggedByDate.set(r.datum, []);
+        loggedByDate.get(r.datum).push(r);
+      });
+
+      const openDays = weekDays.filter((d) => d.iso >= todayStr && !(loggedByDate.get(d.iso)?.length));
+      if (!history.hasData) {
+        return { isFallback: true, history, openDays, suggestions: [] };
+      }
+
+      const intensiveDates = new Set(history.intensiveDates);
+      const hasIntensiveNeighbor = (iso) => (
+        intensiveDates.has(iso) ||
+        intensiveDates.has(addDaysIso(iso, -1)) ||
+        intensiveDates.has(addDaysIso(iso, 1))
+      );
+
+      // Ziel-Slots aus den letzten 4–6 Wochen priorisieren
+      const queue = [];
+      const addBalanceSlot = (forceShort) => {
+        const useShort = forceShort || history.highWeekLoad;
+        queue.push({
+          kind: "balance",
+          sport: "Kraft & Dehnen",
+          label: useShort ? "Kraft & Dehnen (Mobility kurz)" : "Kraft & Dehnen",
+          shortLabel: useShort ? "Mobility kurz" : "Kraft & Dehnen",
+          color: SPORT_COLORS["Kraft & Dehnen"],
+          reason: useShort
+            ? `Hohe Wochenlast (${history.currentWeekMin} Min., Ø ${history.avgWeekMin} Min./W) → kurze Mobility-Variante zur Entlastung.`
+            : `Ausgleich in 4W: ${history.counts4["Kraft & Dehnen"]}× · Woche: ${history.currentWeekBalanceCount}× geloggt.`
+        });
+      };
+
+      if (history.currentWeekBalanceCount === 0 || history.counts4["Kraft & Dehnen"] < 4) {
+        addBalanceSlot(false);
+      }
+
+      if (!history.highWeekLoad && history.currentWeekHobbyCount < 3 && history.currentWeekIntensiveCount < 2) {
+        const padelLast = history.lastBySport.Padel ? diffDaysIso(todayStr, history.lastBySport.Padel) : 999;
+        const boulderLast = history.lastBySport.Bouldern ? diffDaysIso(todayStr, history.lastBySport.Bouldern) : 999;
+        let pick;
+        if (history.counts4.Padel !== history.counts4.Bouldern) {
+          pick = history.counts4.Padel < history.counts4.Bouldern ? "Padel" : "Bouldern";
+        } else {
+          pick = padelLast >= boulderLast ? "Padel" : "Bouldern";
+        }
+        const pickDays = pick === "Padel" ? padelLast : boulderLast;
+        const agoTxt = pickDays >= 999 ? "seit >6W nicht geloggt" : `zuletzt ${formatDaysAgo(pickDays)}`;
+        queue.push({
+          kind: "intensive",
+          sport: pick,
+          label: `${pick} (intensiv)`,
+          shortLabel: pick,
+          color: SPORT_COLORS[pick],
+          reason: `4W-Häufigkeit: ${history.counts4[pick]}× (${agoTxt}).`
+        });
+      }
+
+      if (!history.highWeekLoad && history.currentWeekHobbyCount < 3) {
+        const swimDays = history.lastBySport.Schwimmen ? diffDaysIso(todayStr, history.lastBySport.Schwimmen) : 999;
+        if (history.z2Last4 < 120 || history.counts4.Schwimmen < 2 || swimDays >= 7) {
+          queue.push({
+            kind: "base",
+            sport: "Schwimmen",
+            label: "Schwimmen (Aerobic Base)",
+            shortLabel: "Schwimmen",
+            color: SPORT_COLORS.Schwimmen,
+            reason: `Zone 2 (4W): ${history.z2Last4.toFixed(0)} Min. · Schwimmen: ${history.counts4.Schwimmen}× in 4W.`
+          });
+        }
+      }
+
+      if (!history.highWeekLoad && openDays.length >= 4 && history.counts4["Kraft & Dehnen"] < 4 && queue.filter((q) => q.kind === "balance").length < 2) {
+        addBalanceSlot(true);
+      }
+
+      const takeNext = (predicate) => {
+        const idx = queue.findIndex(predicate);
+        return idx >= 0 ? queue.splice(idx, 1)[0] : null;
+      };
+
+      let prevSuggestedKind = null;
+      const suggestions = openDays.map((day) => {
+        const prevIntensive = intensiveDates.has(addDaysIso(day.iso, -1));
+        const nextIntensive = intensiveDates.has(addDaysIso(day.iso, 1));
+
+        if (prevIntensive) {
+          const bal = prevSuggestedKind !== "balance" ? takeNext((q) => q.kind === "balance") : null;
+          if (bal) {
+            prevSuggestedKind = "balance";
+            return {
+              ...day,
+              kind: "balance",
+              label: "Kraft & Dehnen (Mobility kurz)",
+              shortLabel: "Mobility kurz",
+              color: SPORT_COLORS["Kraft & Dehnen"],
+              reason: "Sanfte Mobility-Einheit am Tag nach intensiver Belastung.",
+              bufferNote: "Ruhetag-Puffer nach Vortag"
+            };
+          }
+          prevSuggestedKind = "rest";
+          return {
+            ...day,
+            kind: "rest",
+            label: "Regeneration / Pause",
+            shortLabel: "Pause",
+            color: "var(--other)",
+            reason: "Erholung einplanen – keine intensive Belastung an Folgetagen.",
+            bufferNote: "Ruhetag-Puffer nach Vortag"
+          };
+        }
+
+        const intensiveSlot = !hasIntensiveNeighbor(day.iso) ? takeNext((q) => q.kind === "intensive") : null;
+        if (intensiveSlot) {
+          intensiveDates.add(day.iso);
+          prevSuggestedKind = "intensive";
+          return {
+            ...day,
+            ...intensiveSlot,
+            bufferNote: "≥ 1 Ruhetag Abstand eingehalten"
+          };
+        }
+
+        const baseSlot = takeNext((q) => q.kind === "base");
+        if (baseSlot) {
+          prevSuggestedKind = "base";
+          return {
+            ...day,
+            ...baseSlot,
+            bufferNote: nextIntensive ? "Locker halten vor intensivem Folgetag" : ""
+          };
+        }
+
+        const balSlot = prevSuggestedKind !== "balance" ? takeNext((q) => q.kind === "balance") : null;
+        if (balSlot) {
+          prevSuggestedKind = "balance";
+          return {
+            ...day,
+            ...balSlot,
+            bufferNote: nextIntensive ? "Kurz halten vor intensivem Folgetag" : ""
+          };
+        }
+
+        prevSuggestedKind = "rest";
+        return {
+          ...day,
+          kind: "rest",
+          label: "Regeneration / Pause",
+          shortLabel: "Pause",
+          color: "var(--other)",
+          reason: history.highWeekLoad
+            ? `Wochenlast bereits hoch (${history.currentWeekMin} Min.) – bewusst regenerieren.`
+            : "Kein zusätzlicher Reiz nötig – Erholung sichern.",
+          bufferNote: nextIntensive ? "Ruhetag vor Folgetag" : ""
+        };
+      });
+
+      return { isFallback: false, history, openDays, suggestions };
+    }
+
     function renderWeek() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
+      const todayStr = toIsoDate(today);
       const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
       const labels = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
       const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+      const weekDays = labels.map((key, i) => {
+        const d = new Date(monday); d.setDate(monday.getDate() + i);
+        return { key, iso: toIsoDate(d) };
+      });
       $("weekHeaderTitle").textContent = `Woche ${toIsoDate(monday)} bis ${toIsoDate(sunday)}`;
+
+      const plan = buildWeeklySuggestions(state.data.logs, weekDays, todayStr);
+      const suggestByIso = new Map(plan.suggestions.map((s) => [s.iso, s]));
       let hobby = 0, entries = 0;
 
-      $("weekGrid").innerHTML = labels.map((key, i) => {
-        const d = new Date(monday); d.setDate(monday.getDate() + i);
-        const iso = toIsoDate(d);
+      $("weekGrid").innerHTML = weekDays.map(({ key, iso }) => {
         const logged = state.data.logs.filter((r) => r.datum === iso);
         entries += logged.length;
         const pills = logged.map((r) => {
           if (HOBBY_SPORTS.has(r.sportart)) hobby += 1;
           return `<div class="pill ${pillClassForSport(r.sportart)}">${escapeHtml(r.sportart)} (${r.dauer_min}m)</div>`;
         }).join("");
-        const planned = (!logged.length && state.data.plannedDays[key])
-          ? `<div class="pill pill-Plan">Geplant: ${escapeHtml(state.data.plannedDays[key])}</div>` : "";
-        return `<div class="day-col ${iso === todayIso() ? "today" : ""}"><div class="day-name">${key} · ${iso.slice(5)}</div>${pills}${planned}</div>`;
+        const sug = !logged.length ? suggestByIso.get(iso) : null;
+        const planned = sug
+          ? `<div class="pill pill-Plan" title="${escapeHtml(sug.reason)}">Vorschlag: ${escapeHtml(sug.shortLabel)}</div>` : "";
+        return `<div class="day-col ${iso === todayStr ? "today" : ""}"><div class="day-name">${key} · ${iso.slice(5)}</div>${pills}${planned}</div>`;
       }).join("");
 
-      $("weekCapacityLabel").textContent = entries ? `${hobby} Hobby-Einheiten in dieser Woche` : "n/a";
+      if (plan.isFallback) {
+        $("weekCapacityLabel").textContent = entries ? `${hobby} Hobby-Einheiten in dieser Woche` : "Keine Historie (Fallback)";
+        $("weekSuggestBadge").textContent = "Fallback";
+        $("weekSuggestionsBody").innerHTML = `
+          <div class="ws-fallback">
+            <strong>Noch keine Log-Daten der letzten 4–6 Wochen vorhanden</strong>
+            Sobald Einheiten über „Apps Script Sync“ geladen oder lokal über „+ Einheit loggen“ erfasst wurden, erscheinen hier automatische Tagesvorschläge mit Ruhetag-Puffer.
+            <div style="margin-top:8px;">Neutrale Orientierung: 1–2 intensive Hobby-Einheiten mit mind. 1 Ruhetag dazwischen, ergänzt um 1× Kraft &amp; Dehnen (bei hoher Last kurz als Mobility).</div>
+          </div>
+        `;
+      } else {
+        const h = plan.history;
+        const sugActiveCount = plan.suggestions.filter((s) => s.kind !== "rest").length;
+        $("weekCapacityLabel").textContent = `${entries} geloggt · ${sugActiveCount} Vorschläge · Ruhetag-Puffer aktiv`;
+        $("weekSuggestBadge").textContent = `Basis: ${h.logs6Count} Einträge (6W)`;
+
+        const metaChips = [
+          `<span class="ws-chip ${h.highWeekLoad ? "warn" : ""}">Wochenlast: ${h.currentWeekMin} Min. (4W-Ø: ${h.avgWeekMin} Min.)</span>`,
+          `<span class="ws-chip">Letzte Intensiv-Einheit: ${escapeHtml(formatDaysAgo(h.daysSinceIntensive))}</span>`,
+          `<span class="ws-chip">Ausgleich (Woche): ${h.currentWeekBalanceCount}×</span>`
+        ].join("");
+
+        const listHtml = plan.suggestions.length
+          ? `<div class="ws-list">${plan.suggestions.map((s) => `
+              <div class="ws-row">
+                <div class="ws-day ${s.iso === todayStr ? "today" : ""}">${escapeHtml(s.key)} · ${escapeHtml(s.iso.slice(5))}</div>
+                <div class="ws-main">
+                  <div class="ws-slot-line">
+                    <span class="ws-dot" style="background:${s.color}"></span>
+                    <span class="ws-slot">${escapeHtml(s.label)}</span>
+                    ${s.bufferNote ? `<span class="ws-buffer">${escapeHtml(s.bufferNote)}</span>` : ""}
+                  </div>
+                  <div class="ws-reason">${escapeHtml(s.reason)}</div>
+                </div>
+              </div>
+            `).join("")}</div>`
+          : `<div class="ws-fallback"><strong>Alle verbleibenden Tage dieser Woche sind bereits geloggt.</strong>Für die nächste Woche werden ab Montag neue Vorschläge berechnet.</div>`;
+
+        $("weekSuggestionsBody").innerHTML = `<div class="ws-meta-row">${metaChips}</div>${listHtml}`;
+      }
+
       $("promptPreview").textContent = buildPrompt();
     }
 
@@ -1833,7 +2157,6 @@
     $("btnOpenSyncModal").addEventListener("click", () => $("syncModal").classList.add("open"));
     document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open")));
     $("noteFilter").addEventListener("input", renderNotes);
-    $("btnSavePlannedDay").addEventListener("click", () => { state.data.plannedDays[$("planDaySelect").value] = $("planSportSelect").value; toast("Platzhalter aktualisiert"); renderWeek(); });
     $("btnTimerToggle").addEventListener("click", () => { state.timer.running = !state.timer.running; $("btnTimerToggle").textContent = state.timer.running ? "Pause" : "Weiter"; });
     $("btnTimerStop").addEventListener("click", () => { clearInterval(state.timer.interval); state.timer.running = false; $("timerBar").classList.remove("visible"); });
 

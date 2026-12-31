@@ -4,8 +4,9 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 
 ## Offen
 
+- [ ] **2.5 Tab 3 "Auswertung" → Markieren des akteullen Tages in der Heatmap:** Der Punkt des aktuellen Tages soll in der Heatmap mit einem dezenten weißen Rahmen umrandet und markiert sein.
+
 ### Batch 3: Neue Features (einzeln mit /plan umsetzen)
-- [ ] **3.1 Tab 2 „Wochenplanung“ → Automatische Trainingsvorschläge:** Statt statischer Platzhalter basierend auf den vergangenen Trainings sinnvolle Vorschläge für die aktuelle Woche generieren (Regel: immer mindestens 1 Ruhetag Abstand zwischen intensiven Einheiten).
 - [ ] **3.2 Geführter Trainings-Modus („Training starten“):** Im Tab „1. Aktueller Plan“ einen Button „Training starten“ ergänzen. Öffnet eine Vollbild-Karteikarten-Ansicht (Swipe/Buttons vor & zurück) pro Übung inkl. Timer. Nach der letzten Übung des Kraftteils (`## 2. Kraftteil`) einen Button „Neue Runde Kraftteil starten“ anbieten (Runden 1–3), bevor es zu `## 3. Dehnen & Mobility` weitergeht.
 
 ## Ideen / Später
@@ -14,6 +15,7 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] Export/Download der aktuellen Auswertung als Markdown-Zusammenfassung für den KI-Check-in.
 
 ## Erledigt
+- [x] **3.1 Tab 2 „Wochenplanung“ → Automatische Trainingsvorschläge:** Statisches Platzhalter-Formular komplett durch datengetriebene Wochenvorschläge (`analyzeTrainingHistory()`, `buildWeeklySuggestions()`, `renderWeek()`) auf Basis der letzten 4–6 Wochen ersetzt (≥ 1 Ruhetag Abstand zwischen intensiven Einheiten inkl. Vorwoche, kurze Mobility-Variante bei hoher Wochenlast, sauberer Fallback bei leeren Daten).
 - [x] **2.4 Floating-Pill Mobile-Tab-Bar:** Auf Smartphones (`<= 720px`) `.tabs` als schwebende Kapsel (`border-radius: 999px`, Abstand zu Rändern & `safe-area-inset-bottom`, `backdrop-filter`, Schatten) über den Inhalt gelegt; aktiven Tab als Pill hervorgehoben sowie `main`-Padding (`96px`) und `.timer-bar`-Offset (`80px`) angepasst.
 - [x] **1.3b Grünen Hintergrund/Rahmen von `.zone-trend-panel` entfernen:** Auf neutrales `var(--surface-2)` und `var(--border)` umgestellt (Grün bleibt nur im SVG-Graphen/Pills).
 - [x] **2.1 Sync-Modal als Start-Screen ("Login"):** `#syncModal` öffnet beim Start automatisch, sofern noch keine Live-Daten geladen sind (`!state.loaded`).
