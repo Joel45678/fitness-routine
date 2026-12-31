@@ -613,25 +613,44 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 24px 22px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      justify-content: center;
+      gap: 0;
+      justify-content: flex-start;
       box-shadow: var(--shadow);
       touch-action: pan-y;
     }
-    .wo-intro-note { font-size: 0.78rem; color: var(--muted); padding: 7px 11px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
-    .wo-title { margin: 0; font-size: clamp(1.45rem, 4.5vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
-    .wo-dose-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .wo-dose { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 650; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-variant-numeric: tabular-nums; }
-    .wo-side { font-size: 0.78rem; color: var(--muted); }
-    .wo-desc { font-size: 1rem; line-height: 1.55; color: #e4e4e7; margin: 0; }
-    .wo-why { font-size: 0.86rem; line-height: 1.45; color: var(--muted); padding: 11px 13px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
-    .wo-why strong { color: var(--text); }
+    #woCardBody {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
+    .wo-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .wo-title { margin: 0; font-size: clamp(1.35rem, 4.2vw, 1.85rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+    .wo-dose { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 650; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .wo-desc { font-size: 0.98rem; line-height: 1.5; color: #e4e4e7; margin: 0; }
+    .wo-pause-note { font-size: 0.8rem; line-height: 1.4; color: var(--muted); margin: 0; }
+    .wo-why {
+      margin-top: auto;
+      padding: 2px 0 2px 10px;
+      border-left: 2px solid var(--border-strong);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.88;
+    }
+    .wo-why strong { color: var(--text); font-weight: 600; }
     .wo-timer-box {
-      margin-top: 6px;
-      padding: 16px;
+      margin-top: 4px;
+      padding: 14px 16px;
       border-radius: var(--radius-md);
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -643,28 +662,41 @@
       transition: border-color 0.2s, background 0.2s;
     }
     .wo-timer-box.done { border-color: var(--accent-border); background: var(--accent-soft); }
-    .wo-timer-readout { font-size: 2.1rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; line-height: 1; color: var(--text); }
+    .wo-timer-readout { font-size: 2.05rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; line-height: 1; color: var(--text); }
     .wo-timer-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
     .wo-timer-box.done .wo-timer-sub { color: var(--accent); font-weight: 650; }
     .wo-round-box {
       margin-top: 4px;
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
       background: var(--surface-2);
       border: 1px dashed var(--border-strong);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
     }
-    .wo-round-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
-    .wo-round-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wo-round-title { font-size: 0.86rem; font-weight: 650; color: var(--text); }
+    .wo-link-btn {
+      background: none;
+      border: 0;
+      padding: 2px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.14s;
+    }
+    .wo-link-btn:hover { color: var(--text); }
     .wo-nav {
       display: grid;
       grid-template-columns: 1fr 1.4fr;
       gap: 10px;
     }
     .wo-nav .btn { padding: 13px 16px; font-size: 0.95rem; justify-content: center; }
-    .wo-hint { text-align: center; font-size: 0.74rem; color: var(--muted); }
     .hidden { display: none; }
 
     /* Mobile Bottom-Tab-Bar */
@@ -1153,7 +1185,6 @@
         <button type="button" class="btn" id="btnWoPrev">← Zurück</button>
         <button type="button" class="btn btn-primary" id="btnWoNext">Weiter →</button>
       </div>
-      <div class="wo-hint">Tipp: Links/rechts wischen oder Pfeiltasten nutzen</div>
     </div>
   </div>
 
@@ -1751,26 +1782,28 @@
       if (isStrengthEnd) {
         const hasMoreRounds = workout.strengthRound < workout.maxStrengthRounds;
         const mobilityIdx = workout.steps.findIndex((s) => s.phase === "mobility");
-        const nextBtnLabel = mobilityIdx >= 0 ? "Weiter zu Dehnen & Mobility" : "Training abschließen";
+        const skipLabel = mobilityIdx >= 0 ? "Weiter zu Dehnen & Mobility" : "Training abschließen";
         roundHtml = `
           <div class="wo-round-box">
             <div class="wo-round-title">Runde ${workout.strengthRound}/${workout.maxStrengthRounds} abgeschlossen${hasMoreRounds ? "" : " – stark!"}</div>
-            <div class="wo-round-actions">
-              ${hasMoreRounds ? `<button type="button" class="btn btn-sm btn-primary" id="btnWoNextRound">Neue Runde Kraftteil starten (Runde ${workout.strengthRound + 1}/${workout.maxStrengthRounds})</button>` : ""}
-              <button type="button" class="btn btn-sm ${hasMoreRounds ? "" : "btn-primary"}" id="btnWoToMobility">${escapeHtml(nextBtnLabel)}</button>
-            </div>
+            ${hasMoreRounds ? `<button type="button" class="wo-link-btn" id="btnWoToMobility">${escapeHtml(skipLabel)}</button>` : ""}
           </div>
         `;
       }
 
+      const cleanTitle = renderInlineMd(cleanMd(step.name).replace(/\*\*/g, ""), { withTimers: false });
+      const cleanDose = step.dose ? renderInlineMd(cleanMd(step.dose), { withTimers: false }) : "";
+
       $("woCardBody").innerHTML = `
-        ${step.phaseIntro ? `<div class="wo-intro-note">${renderInlineMd(step.phaseIntro, { withTimers: false })}</div>` : ""}
-        <h2 class="wo-title">${escapeHtml(step.name)}</h2>
-        ${step.dose ? `<div class="wo-dose-row"><span class="wo-dose">${escapeHtml(step.dose)}</span></div>` : ""}
+        <div class="wo-title-row">
+          <h2 class="wo-title">${cleanTitle}</h2>
+          ${cleanDose ? `<span class="wo-dose">${cleanDose}</span>` : ""}
+        </div>
         ${step.desc ? `<p class="wo-desc">${renderInlineMd(step.desc, { withTimers: false })}</p>` : ""}
-        ${step.why ? `<div class="wo-why"><strong>Warum genau das?</strong> ${renderInlineMd(step.why, { withTimers: false })}</div>` : ""}
+        ${step.phaseIntro ? `<p class="wo-pause-note">${renderInlineMd(step.phaseIntro, { withTimers: false })}</p>` : ""}
         ${timerHtml}
         ${roundHtml}
+        ${step.why ? `<div class="wo-why"><strong>Warum genau das?</strong> ${renderInlineMd(step.why, { withTimers: false })}</div>` : ""}
       `;
 
       resetWorkoutTimer(step.timerSec);
@@ -1779,15 +1812,14 @@
       const resetBtn = $("btnWoTimerReset");
       if (toggleBtn) toggleBtn.addEventListener("click", toggleWorkoutTimer);
       if (resetBtn) resetBtn.addEventListener("click", () => resetWorkoutTimer(step.timerSec));
-      const roundBtn = $("btnWoNextRound");
-      if (roundBtn) roundBtn.addEventListener("click", workoutStartNextRound);
       const mobBtn = $("btnWoToMobility");
       if (mobBtn) mobBtn.addEventListener("click", workoutJumpToMobility);
 
       $("btnWoPrev").disabled = workout.index === 0;
       const nextBtn = $("btnWoNext");
       if (isVeryLast) nextBtn.textContent = "Training abschließen";
-      else if (isStrengthEnd && workout.strengthRound < workout.maxStrengthRounds) nextBtn.textContent = `Runde ${workout.strengthRound + 1}/${workout.maxStrengthRounds} starten`;
+      else if (isStrengthEnd && workout.strengthRound < workout.maxStrengthRounds) nextBtn.textContent = `Runde ${workout.strengthRound + 1}/${workout.maxStrengthRounds} starten →`;
+      else if (isStrengthEnd) nextBtn.textContent = "Weiter zu Dehnen & Mobility →";
       else nextBtn.textContent = "Weiter →";
     }
 
