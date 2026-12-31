@@ -133,7 +133,84 @@
     .tab.active { background: var(--surface-2); color: #ffffff; box-shadow: inset 0 0 0 1px var(--border-strong); }
 
     main { max-width: 1120px; margin: 0 auto; padding: 22px 24px 104px; }
-    #tab-plan { max-width: 860px; margin: 0 auto; }
+    #tab-plan { max-width: 1120px; margin: 0 auto; }
+
+    /* Bento Grid (Tab 1) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.65fr 1.25fr;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .bento-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .bento-ring-wrap { display: flex; align-items: center; gap: 12px; }
+    .bento-ring-svg { width: 64px; height: 64px; flex: 0 0 auto; transform: rotate(-90deg); }
+    .bento-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 6; }
+    .bento-ring-fill { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.25s ease; }
+    .bento-ring-info { min-width: 0; }
+    .bento-val { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--text); }
+    .bento-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .bento-rule.warn { border-color: var(--warn-border); background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), var(--surface)); }
+    .bento-rule.warn .bento-val { color: var(--warn-text); }
+    .bento-rule.warn .bento-sub { color: rgba(251, 191, 36, 0.85); }
+    .bento-dots-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bento-dots {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .bento-dot {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      justify-self: center;
+    }
+    .bento-dot.active { background: rgba(244, 244, 246, 0.88); }
+    .bento-dot.today { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5); }
+    .bento-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .bento-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bento-chip svg { width: 13px; height: 13px; flex: 0 0 auto; opacity: 0.85; }
+    .bento-cta.warn { border-color: var(--warn-border); }
+    .bento-cta-title { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+    .bento-cta-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+    .bento-cta-btn { width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.9rem; font-weight: 650; }
+    .bento-action-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bento-action-chip { padding: 4px 10px; font-size: 0.75rem; border-radius: 999px; }
+    .plan-sec-intro { margin: 0 0 10px; padding-left: 18px; font-size: 0.84rem; color: var(--muted); }
 
     .banner {
       border-radius: var(--radius-lg);
@@ -211,6 +288,14 @@
     .ex-title { font-weight: 650; font-size: 0.96rem; }
     .ex-desc { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
     .ex-why { font-size: 0.8rem; color: var(--accent); margin-top: 5px; }
+    .ex-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .ex-dose {
       font-size: 0.78rem;
       font-weight: 600;
@@ -641,18 +726,28 @@
 
       .exercise {
         grid-template-columns: auto minmax(0, 1fr);
-        gap: 10px 12px;
-        padding: 12px 8px;
+        gap: 6px 12px;
+        padding: 11px 8px;
         margin: 4px -8px;
       }
       .exercise input[type="checkbox"] { width: 22px; height: 22px; }
-      .exercise > div:last-child {
+      .exercise .ex-actions {
         grid-column: 2;
-        flex-direction: row !important;
-        align-items: center !important;
+        flex-direction: row;
+        align-items: center;
         justify-content: flex-start;
-        margin-top: 6px;
+        margin-top: 2px;
       }
+      .plan-sec-intro,
+      .exercise .ex-desc,
+      .exercise .ex-why { display: none; }
+
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .bento-card { padding: 14px; border-radius: 16px; }
+      .bento-wide, .bento-cta { grid-column: 1 / -1; }
+      .bento-ring-svg { width: 54px; height: 54px; }
+      .bento-val { font-size: 1.3rem; }
+      .bento-dots { gap: 4px; }
 
       .chart-shell { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
       .chart-plot, .chart-x-labels { gap: 6px; }
@@ -740,9 +835,7 @@
           <p id="sourceInfo">Nicht verbunden · Über „Apps Script Sync“ laden</p>
         </div>
         <div class="actions">
-          <button class="btn btn-sm" id="btnReloadData">Neu laden</button>
           <button class="btn btn-sm" id="btnCopyPrompt">KI-Check-in kopieren</button>
-          <button class="btn btn-sm" id="btnOpenLogModal">+ Einheit loggen</button>
           <button class="btn btn-sm btn-primary" id="btnOpenSyncModal">Apps Script Sync</button>
         </div>
       </div>
@@ -770,15 +863,45 @@
   <main>
     <!-- TAB 1: AKTUELLER PLAN -->
     <section id="tab-plan">
-      <div class="banner" id="smartBanner">
-        <div>
-          <strong id="bannerTitle">n/a</strong>
-          <span id="bannerText">Noch keine Daten geladen.</span>
+      <div class="bento-grid" id="planBento">
+        <div class="bento-card" id="bentoRingCard" title="Wochenziel: 40 Min. Kraft & Dehnen">
+          <div class="bento-label">Ausgleich (Woche)</div>
+          <div class="bento-ring-wrap">
+            <svg class="bento-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="bento-ring-track" cx="32" cy="32" r="26"></circle>
+              <circle class="bento-ring-fill" id="bentoRingArc" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+            </svg>
+            <div class="bento-ring-info">
+              <div class="bento-val" id="bentoRingVal">0%</div>
+              <div class="bento-sub" id="bentoRingSub">0 / 40 Min. · 4W-Ø: n/a</div>
+            </div>
+          </div>
         </div>
-        <div class="actions">
-          <button class="btn btn-sm" id="btnToggleSimRule">3×-Regel simulieren</button>
-          <button class="btn btn-sm btn-primary" id="btnStartWorkout">Training starten</button>
-          <button class="btn btn-sm" id="btnFinishWorkout">Abschließen &amp; loggen</button>
+        <div class="bento-card bento-rule" id="bentoRuleCard">
+          <div class="bento-label">3×-Regel (7 Tage)</div>
+          <div>
+            <div class="bento-val" id="bentoRuleVal">—/3</div>
+            <div class="bento-sub" id="bentoRuleSub">Noch keine Log-Daten</div>
+          </div>
+        </div>
+        <div class="bento-card bento-wide" id="bentoWideCard">
+          <div class="bento-dots-head">
+            <span class="bento-label">Kraft &amp; Dehnen · 28 Tage</span>
+            <span class="meta" id="bentoDotsCount">0 Tage</span>
+          </div>
+          <div class="bento-dots" id="bentoDots" role="img" aria-label="28-Tage-Verlauf Kraft & Dehnen"></div>
+          <div class="bento-meta-row" id="bentoMetaRow"></div>
+        </div>
+        <div class="bento-card bento-cta" id="bentoCtaCard">
+          <div>
+            <div class="bento-cta-title" id="bentoCtaTitle">n/a</div>
+            <div class="bento-cta-sub" id="bentoCtaSub">Noch keine Daten geladen.</div>
+          </div>
+          <button type="button" class="btn btn-primary bento-cta-btn" id="btnStartWorkout">Training starten</button>
+          <div class="bento-action-chips">
+            <button type="button" class="btn btn-sm bento-action-chip" id="btnOpenLogModal">+ Einheit loggen</button>
+            <button type="button" class="btn btn-sm bento-action-chip" id="btnToggleSimRule">3×-Regel simulieren</button>
+          </div>
         </div>
       </div>
       <div class="plan-stack md-rendered" id="planSections"></div>
@@ -1261,7 +1384,7 @@
           <div class="ex-desc">${renderInlineMd(desc, { withTimers: false })}</div>
           ${why ? `<div class="ex-why">Ausgleich: ${renderInlineMd(why, { withTimers: false })}</div>` : ""}
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <div class="ex-actions">
           ${dose ? `<span class="ex-dose">${renderInlineMd(dose, { withTimers: false })}</span>` : ""}
           ${timerHtml}
         </div>
@@ -1283,7 +1406,7 @@
 
         if (sec.intro.length) {
           const ul = document.createElement("ul");
-          ul.style.margin = "0 0 10px"; ul.style.paddingLeft = "18px";
+          ul.className = "plan-sec-intro";
           sec.intro.forEach((line) => { const li = document.createElement("li"); li.innerHTML = renderInlineMd(line, { withTimers: false }); ul.appendChild(li); });
           card.appendChild(ul);
         }
@@ -1332,24 +1455,96 @@
       return state.data.logs.filter((r) => r.datum && new Date(r.datum.slice(0, 10)) >= cutoff && HOBBY_SPORTS.has(r.sportart)).length;
     }
 
+    const BALANCE_WEEK_TARGET_MIN = 40;
+
+    function extractPlanMeta(rawMd = "") {
+      const text = cleanMd(rawMd);
+      const duration = text.match(/^\s*[-*]\s*\*\*Dauer:\*\*\s*(.+)$/im)?.[1]?.trim() || "";
+      const equipment = text.match(/^\s*[-*]\s*\*\*Equipment:\*\*\s*(.+)$/im)?.[1]?.trim() || "";
+      const updatedMatch = text.match(/aktualisiert:\s*(\d{4}-\d{2}-\d{2})/i)?.[1];
+      const stand = updatedMatch || state.data.aktueller_plan.validFrom || text.match(/\d{4}-\d{2}-\d{2}/)?.[0] || "";
+      return {
+        duration: duration ? duration.replace(/^ca\.\s*/i, "").replace(/Minuten/i, "Min.") : "",
+        equipment,
+        stand
+      };
+    }
+
+    function renderPlanBento(hobbyCount, isShort) {
+      const logs = state.data.logs;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const todayStr = toIsoDate(today);
+      const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+      const weekStart = toIsoDate(monday), weekEnd = toIsoDate(sunday);
+      const start28 = addDaysIso(todayStr, -27);
+
+      const balanceLogs = logs.filter((r) => r.sportart === "Kraft & Dehnen" && r.datum);
+      const weekBalanceMin = balanceLogs
+        .filter((r) => r.datum >= weekStart && r.datum <= weekEnd)
+        .reduce((a, r) => a + r.dauer_min, 0);
+      const last28Balance = balanceLogs.filter((r) => r.datum >= start28 && r.datum <= todayStr);
+      const avg4wMin = logs.length ? Math.round(last28Balance.reduce((a, r) => a + r.dauer_min, 0) / 4) : null;
+      const pct = Math.min(100, Math.round((weekBalanceMin / BALANCE_WEEK_TARGET_MIN) * 100));
+      const circumference = 2 * Math.PI * 26;
+      const arc = $("bentoRingArc");
+      if (arc) arc.setAttribute("stroke-dashoffset", (circumference * (1 - pct / 100)).toFixed(2));
+      $("bentoRingVal").textContent = `${pct}%`;
+      const avgText = avg4wMin !== null ? `${avg4wMin} Min./W` : "n/a";
+      $("bentoRingSub").textContent = `${weekBalanceMin}/${BALANCE_WEEK_TARGET_MIN} Min. · 4W-Ø: ${avgText}`;
+      $("bentoRingCard").title = `Aktuelle Woche: ${weekBalanceMin} Min. Kraft & Dehnen (Ziel: ${BALANCE_WEEK_TARGET_MIN} Min., gedeckelt bei 100 %) · 4W-Ø: ${avgText}`;
+
+      const ruleCard = $("bentoRuleCard");
+      ruleCard.classList.toggle("warn", isShort);
+      if (hobbyCount === null) {
+        $("bentoRuleVal").textContent = "—/3";
+        $("bentoRuleSub").textContent = "Noch keine Log-Daten";
+      } else {
+        $("bentoRuleVal").textContent = `${hobbyCount}/3`;
+        $("bentoRuleSub").textContent = isShort ? "Kurz-Variante aktiv" : "Voller Plan empfohlen";
+      }
+
+      const logsByDate = new Set(last28Balance.map((r) => r.datum));
+      const dots = [];
+      let activeDays = 0;
+      for (let i = 0; i < 28; i++) {
+        const iso = addDaysIso(start28, i);
+        const hasBalance = logsByDate.has(iso);
+        if (hasBalance) activeDays += 1;
+        const isToday = iso === todayStr;
+        const tip = `${iso}: ${hasBalance ? "Kraft & Dehnen geloggt" : "Keine Kraft & Dehnen-Einheit"}`;
+        dots.push(`<span class="bento-dot${hasBalance ? " active" : ""}${isToday ? " today" : ""}" title="${escapeHtml(tip)}"></span>`);
+      }
+      $("bentoDots").innerHTML = dots.join("");
+      $("bentoDotsCount").textContent = `${activeDays} ${activeDays === 1 ? "Tag" : "Tage"}`;
+
+      const meta = extractPlanMeta(state.data.aktueller_plan.rawMarkdown || "");
+      const clockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+      const dumbbellSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>`;
+      $("bentoMetaRow").innerHTML = [
+        `<span class="bento-chip" title="Dauer">${clockSvg}<span>${escapeHtml(meta.duration || "n/a")}</span></span>`,
+        `<span class="bento-chip" title="${escapeHtml(meta.equipment || "Equipment: n/a")}">${dumbbellSvg}<span>${escapeHtml(meta.equipment || "n/a")}</span></span>`,
+        `<span class="bento-chip" title="Planstand">Stand: ${escapeHtml(meta.stand || "n/a")}</span>`
+      ].join("");
+
+      $("bentoCtaCard").classList.toggle("warn", isShort);
+      if (hobbyCount === null) {
+        $("bentoCtaTitle").textContent = "Bereit für deine Einheit";
+        $("bentoCtaSub").textContent = "Letzte 7 Tage: n/a (keine Log-Daten vorhanden).";
+      } else {
+        $("bentoCtaTitle").textContent = isShort ? "Kurz-Variante (15 Min. Mobility)" : "Voller Ausgleichsplan (35–40 Min.)";
+        $("bentoCtaSub").textContent = isShort ? "Kraftteil automatisch ausgeblendet." : "Aufwärmen, Kraftteil (3 Runden) & Mobility.";
+      }
+    }
+
     function renderPlan() {
       const hobbyCount = hobbyCountLast7Days();
-      const banner = $("smartBanner");
+      const isShort = hobbyCount !== null && hobbyCount >= 3;
       const container = $("planSections");
       container.innerHTML = "";
 
-      if (hobbyCount === null) {
-        banner.classList.remove("warn");
-        $("bannerTitle").textContent = "n/a";
-        $("bannerText").textContent = "Letzte 7 Tage: n/a (keine Log-Daten vorhanden).";
-      } else {
-        const isShort = hobbyCount >= 3;
-        banner.classList.toggle("warn", isShort);
-        $("bannerTitle").textContent = isShort ? "Kurz-Variante empfohlen (15 Min. Mobility)" : "Voller Ausgleichsplan empfohlen (35–40 Min.)";
-        $("bannerText").textContent = `Letzte 7 Tage: ${hobbyCount}× Hobby-Sport (3×-Regel ${isShort ? "aktiv → Kraftteil ausgeblendet" : "nicht erreicht"}).`;
-      }
+      renderPlanBento(hobbyCount, isShort);
 
-      const isShort = hobbyCount !== null && hobbyCount >= 3;
       const rawMd = state.data.aktueller_plan.rawMarkdown || "";
       if (rawMd.trim()) renderMarkdownPlanCards(container, rawMd, isShort);
       else container.innerHTML = `<div class="card"><div class="card-header"><h2>aktueller_plan.md</h2><span class="meta">Stand: n/a</span></div><p class="meta">n/a – Kein aktueller Plan geladen.</p></div>`;
@@ -2545,16 +2740,9 @@
     $("hmModeIntensity").addEventListener("click", () => { state.heatmapMode = "intensity"; $("hmModeIntensity").classList.add("btn-primary"); $("hmModeSport").classList.remove("btn-primary"); renderStats(); });
     $("hmModeSport").addEventListener("click", () => { state.heatmapMode = "sport"; $("hmModeSport").classList.add("btn-primary"); $("hmModeIntensity").classList.remove("btn-primary"); renderStats(); });
     $("btnClearSportFilter").addEventListener("click", () => { state.selectedSportFilter = null; renderStats(); });
-    $("btnReloadData").addEventListener("click", async () => {
-      const url = $("syncUrl").value.trim();
-      const token = $("syncToken").value.trim();
-      if (!url || !token) return toast("Bitte zuerst URL und Token über Apps Script Sync eingeben");
-      await autoLoadData();
-    });
     $("btnToggleSimRule").addEventListener("click", () => { state.simulateThreeSports = !state.simulateThreeSports; renderPlan(); });
     $("btnCopyPrompt").addEventListener("click", async () => { await navigator.clipboard.writeText(buildPrompt()); toast("KI-Check-in kopiert"); });
     $("btnOpenLogModal").addEventListener("click", () => { $("logDate").value = todayIso(); $("logModal").classList.add("open"); });
-    $("btnFinishWorkout").addEventListener("click", () => { $("logDate").value = todayIso(); $("logSport").value = "Kraft & Dehnen"; $("logModal").classList.add("open"); });
     $("btnStartWorkout").addEventListener("click", openWorkoutMode);
     $("btnWoClose").addEventListener("click", closeWorkoutMode);
     $("btnWoPrev").addEventListener("click", workoutPrev);

@@ -2,11 +2,14 @@
 
 Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 
-## Offen
+## Optimierungen
 
 - [ ] **2.5 Tab 3 "Auswertung" → Markieren des akteullen Tages in der Heatmap:** Der Punkt des aktuellen Tages soll in der Heatmap mit einem dezenten weißen Rahmen umrandet und markiert sein.
 
-### Batch 3: Neue Features (einzeln mit /plan umsetzen)
+### UI-Feinschliff (Bento Mobile & Desktop)
+*(alle erledigt)*
+
+### Neue Features (einzeln mit /plan umsetzen)
 *(alle erledigt)*
 
 ## Ideen / Später
@@ -15,6 +18,7 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] Export/Download der aktuellen Auswertung als Markdown-Zusammenfassung für den KI-Check-in.
 
 ## Erledigt
+- [x] **3.3 Bento-Startseite (`#tab-plan`) für Mobile & Desktop (ohne Funktionsverlust):** `#tab-plan` auf volles Desktop-Raster (`1120px`) mit 4-Spalten-Bento (2-Spalten-Bento mobil) umgebaut: Leistungs-Kreis (`Kraft & Dehnen` aktuelle Woche gegen `40 Min.`, gedeckelt bei `100 %`, inkl. `4W-Ø` in Subtext & Tooltip), 3×-Regel-Zähler (`X/3`), 28-Tage-Dots (neutral, nur `Kraft & Dehnen`), Meta-Chips (Dauer mit Uhr-Icon, Equipment mit Hantel-Icon, Stand; ohne Frequenz), CTA-Kachel („Training starten“) mit `+ Einheit loggen` & `3×-Regel simulieren`; `#btnReloadData` & redundantes `#btnFinishWorkout` entfernt, `KI-Check-in kopieren` unverändert; Dosierung + Timer horizontal (`.ex-actions`), Pausen-Hinweis/`.ex-desc`/`.ex-why` auf Desktop sichtbar und mobil kompakt ausgeblendet. `#workoutOverlay`, `buildWorkoutSteps()`, `parseMarkdownSections()`, `buildPrompt()` und Timer-Isolation unangetastet.
 - [x] **3.2 Geführter Trainings-Modus („Training starten“):** Button `#btnStartWorkout` in Tab 1 öffnet das Vollbild-Karteikarten-Overlay `#workoutOverlay` mit Parsing von `## 1. Aufwärmen`, `## 2. Kraftteil`, `## 3. Dehnen & Mobility` (inkl. 3×-Regel-Skip), Vor-/Zurück-Buttons, Touch-Swipe, Pfeiltasten/Esc, eigenem Countdown-Timer (Start/Pause/Reset, visuelles & optionales Web-Audio-Signal, isoliert von `.timer-bar`), Kraftteil-Runden 1–3 und sauberen Fallbacks.
 - [x] **3.1 Tab 2 „Wochenplanung“ → Automatische Trainingsvorschläge:** Statisches Platzhalter-Formular komplett durch datengetriebene Wochenvorschläge (`analyzeTrainingHistory()`, `buildWeeklySuggestions()`, `renderWeek()`) auf Basis der letzten 4–6 Wochen ersetzt (≥ 1 Ruhetag Abstand zwischen intensiven Einheiten inkl. Vorwoche, kurze Mobility-Variante bei hoher Wochenlast, sauberer Fallback bei leeren Daten).
 - [x] **2.4 Floating-Pill Mobile-Tab-Bar:** Auf Smartphones (`<= 720px`) `.tabs` als schwebende Kapsel (`border-radius: 999px`, Abstand zu Rändern & `safe-area-inset-bottom`, `backdrop-filter`, Schatten) über den Inhalt gelegt; aktiven Tab als Pill hervorgehoben sowie `main`-Padding (`96px`) und `.timer-bar`-Offset (`80px`) angepasst.

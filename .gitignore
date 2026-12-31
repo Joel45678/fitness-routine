@@ -1,6 +1,7 @@
 # Geheimnisse & lokale Konfiguration
 Skript.txt
 .env
+PLAN_FORMAT.md
 
 # Betriebssystem & Editor
 .DS_Store
