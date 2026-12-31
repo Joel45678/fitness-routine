@@ -1,0 +1,10 @@
+# Geheimnisse & lokale Konfiguration
+Skript.txt
+.env
+
+# Betriebssystem & Editor
+.DS_Store
+.vscode/
+
+# Optionale Altstände / lokale Arbeitskopien
+Archiv/

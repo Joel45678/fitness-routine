@@ -517,7 +517,7 @@
       <div class="topbar">
         <div class="brand">
           <h1>Sport · Fitness-Routine</h1>
-          <p id="sourceInfo">Lade Konfiguration aus Skript.txt...</p>
+          <p id="sourceInfo">Nicht verbunden · Über „Apps Script Sync“ laden</p>
         </div>
         <div class="actions">
           <button class="btn btn-sm" id="btnReloadData">Neu laden</button>
@@ -1404,18 +1404,37 @@
       }
 
       const blindSpots = [];
+      const today = todayIso();
       const activeDomain = CAPACITY_DOMAINS.find((d) => d.key === state.selectedCapacityKey) || CAPACITY_DOMAINS[0];
 
       $("capacityMatrixBody").innerHTML = CAPACITY_DOMAINS.map((domain) => {
-        let total4W = 0, hits = 0;
+        let total4W = 0, hits = 0, fallbacks = 0;
         const cells = last4.map((b) => {
-          const { score, zoneHits } = scoreDomainForBucket(domain, logs.filter((r) => r.datum >= b.start && r.datum <= b.end));
-          total4W += score; hits += zoneHits;
+          const bucketLogs = logs.filter((r) => r.datum >= b.start && r.datum <= b.end);
+          const { score, zoneHits, fallbackHits } = scoreDomainForBucket(domain, bucketLogs);
+          total4W += score; hits += zoneHits; fallbacks += fallbackHits;
+          if (!bucketLogs.length) {
+            const isCurrentWeek = today >= b.start && today <= b.end;
+            const emptyText = isCurrentWeek ? "Offen" : "Keine Daten";
+            const emptyTitle = isCurrentWeek ? "Laufende Woche – noch keine Einträge" : "Keine Log-Einträge in dieser Woche";
+            return `<td class="cap-cell"><span class="cap-badge lvl-0" title="${emptyTitle}">${emptyText}</span></td>`;
+          }
           const st = levelFromScore(score, domain.thresholds);
           return `<td class="cap-cell"><span class="cap-badge lvl-${st.level}" title="Score: ${score.toFixed(1)}">${st.text}</span></td>`;
         }).join("");
         if (total4W <= 0.05) blindSpots.push(domain.label);
-        const signal = domain.mode === "sessions" ? "Sessions (Proxy)" : (hits > 0 ? `Zonen (${hits}×)` : "Proxy (ohne Zonen)");
+        let signal;
+        if (domain.mode === "sessions") {
+          signal = "Sessions (Proxy)";
+        } else if (hits > 0 && fallbacks > 0) {
+          signal = `Mix (${hits}× Z, ${fallbacks}× Proxy)`;
+        } else if (hits > 0) {
+          signal = `Zonen (${hits}×)`;
+        } else if (fallbacks > 0) {
+          signal = "Proxy (ohne Zonen)";
+        } else {
+          signal = "Keine Daten";
+        }
         return `<tr class="${domain.key === activeDomain.key ? "selected" : ""}" data-cap-key="${domain.key}"><td><strong>${escapeHtml(domain.label)}</strong></td>${cells}<td class="meta">${escapeHtml(signal)}</td></tr>`;
       }).join("");
 
@@ -1609,10 +1628,6 @@
 
     function renderAll() { renderPlan(); renderWeek(); renderStats(); renderArchive(); }
 
-    function parseSkriptConfig(text) {
-      return { url: text.match(/URL:(\S+)/i)?.[1]?.trim() || "", token: text.match(/Token:(\S+)/i)?.[1]?.trim() || "" };
-    }
-
     async function fetchFromAppsScript(url, token) {
       const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1649,19 +1664,19 @@
     }
 
     async function autoLoadData() {
-      $("sourceInfo").textContent = "Lade Skript.txt...";
+      const url = $("syncUrl").value.trim();
+      const token = $("syncToken").value.trim();
+      if (!url || !token) {
+        $("sourceInfo").textContent = "Nicht verbunden · Über „Apps Script Sync“ laden";
+        return;
+      }
       try {
-        const cfgRes = await fetch("./Skript.txt", { cache: "no-store" });
-        if (!cfgRes.ok) throw new Error("Skript.txt nicht gefunden");
-        const { url, token } = parseSkriptConfig(await cfgRes.text());
-        if (!url || !token) throw new Error("URL oder Token fehlt");
-        $("syncUrl").value = url; $("syncToken").value = token;
         await fetchFromAppsScript(url, token);
         toast("Live-Daten geladen");
       } catch (err) {
         state.loaded = false;
         state.data = structuredClone(EMPTY_DATA);
-        $("sourceInfo").textContent = `Keine Live-Daten (n/a) · ${err.message}`;
+        $("sourceInfo").textContent = `Sync fehlgeschlagen · ${err.message}`;
         renderAll();
       }
     }
@@ -1683,7 +1698,12 @@
     $("hmModeIntensity").addEventListener("click", () => { state.heatmapMode = "intensity"; $("hmModeIntensity").classList.add("btn-primary"); $("hmModeSport").classList.remove("btn-primary"); renderStats(); });
     $("hmModeSport").addEventListener("click", () => { state.heatmapMode = "sport"; $("hmModeSport").classList.add("btn-primary"); $("hmModeIntensity").classList.remove("btn-primary"); renderStats(); });
     $("btnClearSportFilter").addEventListener("click", () => { state.selectedSportFilter = null; renderStats(); });
-    $("btnReloadData").addEventListener("click", autoLoadData);
+    $("btnReloadData").addEventListener("click", async () => {
+      const url = $("syncUrl").value.trim();
+      const token = $("syncToken").value.trim();
+      if (!url || !token) return toast("Bitte zuerst URL und Token über Apps Script Sync eingeben");
+      await autoLoadData();
+    });
     $("btnToggleSimRule").addEventListener("click", () => { state.simulateThreeSports = !state.simulateThreeSports; renderPlan(); });
     $("btnCopyPrompt").addEventListener("click", async () => { await navigator.clipboard.writeText(buildPrompt()); toast("KI-Check-in kopiert"); });
     $("btnOpenLogModal").addEventListener("click", () => { $("logDate").value = todayIso(); $("logModal").classList.add("open"); });
