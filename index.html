@@ -409,7 +409,7 @@
     .cap-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
     .cap-table tbody tr { cursor: pointer; transition: background 0.14s; }
     .cap-table tbody tr:hover { background: var(--surface-2); }
-    .cap-table tbody tr.selected { background: rgba(52, 211, 153, 0.08); box-shadow: inset 2px 0 0 var(--accent); }
+    .cap-table tbody tr.selected { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--border-strong); }
     .cap-cell { text-align: center !important; min-width: 78px; }
     .cap-badge { display: inline-flex; align-items: center; justify-content: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 650; border: 1px solid transparent; }
     .lvl-0 { background: rgba(255,255,255,0.03); color: var(--muted); border-color: var(--border); }
@@ -1481,7 +1481,7 @@
       `;
     }
 
-    function renderHeatmap(logsByDate) {
+    function renderHeatmap(logsByDate, autoScroll = true) {
       const weeks = 26, today = new Date(); today.setHours(0, 0, 0, 0);
       const endMonday = new Date(today); endMonday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
       const startDate = new Date(endMonday); startDate.setDate(endMonday.getDate() - (weeks - 1) * 7);
@@ -1504,7 +1504,7 @@
         cell.title = entries.length ? `${iso}: ${entries.map((e) => `${e.sportart} (${e.dauer_min}m)`).join(", ")}` : `${iso}: Keine Einheit`;
         cell.addEventListener("click", () => {
           state.selectedHeatmapDate = iso;
-          renderHeatmap(logsByDate);
+          renderHeatmap(logsByDate, false);
           $("heatmapInspector").innerHTML = entries.length
             ? `<div><strong>${escapeHtml(iso)}</strong> · <span class="meta">${mins} Min.</span><div class="meta">${entries.map((e) => `${escapeHtml(e.sportart)} (${e.dauer_min}m · Z2:${e.z2}, Z4-5:${e.z4 + e.z5}${e.notiz ? ` · ${escapeHtml(e.notiz)}` : ""})`).join(" · ")}</div></div>`
             : `<strong>${escapeHtml(iso)}</strong><span class="meta">Keine Einheit geloggt.</span>`;
@@ -1514,6 +1514,10 @@
       $("heatmapLegend").innerHTML = state.heatmapMode === "sport"
         ? ALL_SPORTS.map((sp) => `<span><i style="background:${SPORT_COLORS[sp]}"></i>${escapeHtml(sp)}</span>`).join("")
         : `<span><i style="background:rgba(255,255,255,0.05)"></i> 0m</span><span><i style="background:rgba(52,211,153,0.25)"></i> &lt;30m</span><span><i style="background:rgba(52,211,153,0.5)"></i> 30–59m</span><span><i style="background:rgba(52,211,153,0.75)"></i> 60–89m</span><span><i style="background:#34d399"></i> 90m+</span>`;
+      if (autoScroll) {
+        const hmScroll = document.querySelector(".heatmap-scroll");
+        if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
+      }
     }
 
     function renderWeeklyVolumeChart(logs, buckets) {
@@ -1605,18 +1609,27 @@
       const buckets = getLastNWeekBuckets(6);
       const nowUtc = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
       const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
-      const curGap = avgGapDaysInWindow(logs, fmt(nowUtc - 27 * 86400000), fmt(nowUtc));
-      const prevGap = avgGapDaysInWindow(logs, fmt(nowUtc - 55 * 86400000), fmt(nowUtc - 28 * 86400000));
-      const totalMin = logs.reduce((a, b) => a + b.dauer_min, 0);
-      const totalZ2 = logs.reduce((a, b) => a + b.z2, 0);
-      const totalHiit = logs.reduce((a, b) => a + b.z4 + b.z5, 0);
-      const balanceCount = logs.filter((r) => r.sportart === "Kraft & Dehnen").length;
+      const curStart = fmt(nowUtc - 27 * 86400000);
+      const curEnd = fmt(nowUtc);
+      const prevStart = fmt(nowUtc - 55 * 86400000);
+      const prevEnd = fmt(nowUtc - 28 * 86400000);
+      const curGap = avgGapDaysInWindow(logs, curStart, curEnd);
+      const prevGap = avgGapDaysInWindow(logs, prevStart, prevEnd);
+      const curLogs = logs.filter((r) => r.datum >= curStart && r.datum <= curEnd);
+      const prevLogs = logs.filter((r) => r.datum >= prevStart && r.datum <= prevEnd);
+      const totalMin = curLogs.reduce((a, b) => a + b.dauer_min, 0);
+      const prevMin = prevLogs.reduce((a, b) => a + b.dauer_min, 0);
+      const diffMin = totalMin - prevMin;
+      const diffLabel = `${diffMin > 0 ? "+" : ""}${diffMin} Min. vs. Vorzeitraum`;
+      const totalZ2 = curLogs.reduce((a, b) => a + b.z2, 0);
+      const totalHiit = curLogs.reduce((a, b) => a + b.z4 + b.z5, 0);
+      const balanceCount = curLogs.filter((r) => r.sportart === "Kraft & Dehnen").length;
 
       $("kpiRow").innerHTML = `
         <div class="kpi"><div class="lbl">Ø Abstand (4W)</div><div class="val">${formatGapDays(curGap.avg)}</div><div class="sub">Vorher: ${formatGapDays(prevGap.avg)} · ${curGap.count} Tage</div></div>
-        <div class="kpi"><div class="lbl">Gesamtvolumen</div><div class="val">${totalMin} Min.</div><div class="sub">${logs.length} Einheiten · ${byDate.size} Tage</div></div>
-        <div class="kpi"><div class="lbl">Zone 2 (Base)</div><div class="val">${totalZ2.toFixed(1).replace(".", ",")}m</div><div class="sub">Zones 4–5: ${totalHiit.toFixed(1).replace(".", ",")}m</div></div>
-        <div class="kpi"><div class="lbl">Ausgleichs-Einheiten</div><div class="val">${balanceCount}</div><div class="sub">Kraft &amp; Dehnen</div></div>
+        <div class="kpi"><div class="lbl">Gesamtvolumen (4W)</div><div class="val">${totalMin} Min.</div><div class="sub">${diffLabel}</div></div>
+        <div class="kpi"><div class="lbl">Zone 2 (Base, 4W)</div><div class="val">${totalZ2.toFixed(1).replace(".", ",")}m</div><div class="sub">Zones 4–5: ${totalHiit.toFixed(1).replace(".", ",")}m</div></div>
+        <div class="kpi"><div class="lbl">Ausgleichs-Einheiten (4W)</div><div class="val">${balanceCount}</div><div class="sub">Kraft &amp; Dehnen</div></div>
       `;
       renderHeatmap(byDate);
       renderWeeklyVolumeChart(logs, buckets);
@@ -1685,6 +1698,10 @@
       document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       ["plan", "week", "stats", "archive"].forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab));
+      if (btn.dataset.tab === "stats") {
+        const hmScroll = document.querySelector(".heatmap-scroll");
+        if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
+      }
     }));
 
     document.querySelectorAll("#zoneTrendModePills [data-zmode]").forEach((btn) => {

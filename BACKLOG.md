@@ -4,14 +4,6 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 
 ## Offen
 
-### Batch 1: Quick Wins (Statistik & Optik)
-- [ ] **1.1 Heatmap standardmäßig rechts (aktuell) starten:** Beim Rendern in `renderHeatmap()` den `.heatmap-scroll`-Container automatisch nach rechts (`scrollLeft = scrollWidth`) scrollen, sodass aktuelle Tage sofort sichtbar sind und ältere nach links gescrollt werden.
-- [ ] **1.2 KPI-Karten auf 4-Wochen-Fenster umstellen:** In `renderStats()` folgende Kennzahlen anpassen:
-  - Gesamtvolumen: Letzte 4 Wochen als Hauptwert, darunter Vergleich zu den 4 Wochen davor (`vs. Vorzeitraum` als absolute Differenz in Min.).
-  - Zone 2 (Base): Nur letzte 4 Wochen (darunter klein `Zones 4–5` ebenfalls nur letzte 4 Wochen, ohne Vergleich).
-  - Ausgleichs-Einheiten: Nur letzte 4 Wochen.
-- [ ] **1.3 6-Wochen-Trend-Box ohne grünen Hintergrund:** Bei `#capacitySparkBox` / `.cap-spark-wrap` (und der ausgewählten Tabellenzeile `tr.selected`) den grünen Hintergrund entfernen – Grün nur für den Graphen/Linie in der SVG nutzen.
-
 ### Batch 2: Login & Mobile-Navigation
 - [ ] **2.1 Sync-Modal als Start-Screen ("Login"):** Beim Öffnen der App `#syncModal` sofort automatisch öffnen, sofern noch keine Live-Daten geladen sind, sodass URL und Token direkt eingegeben werden können (ohne vorherigen Klick auf „Apps Script Sync“).
 - [ ] **2.2 Mobile Bottom-Tab-Bar:** Auf Smartphones (`@media (max-width: 720px)`) die Menüleiste (`.tabs`) unten fixieren (`position: fixed; bottom: 0`), kompakt mit Icons statt Text (mit `aria-label`/`title`). `main`-Padding unten entsprechend anpassen.
@@ -27,6 +19,9 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] Export/Download der aktuellen Auswertung als Markdown-Zusammenfassung für den KI-Check-in.
 
 ## Erledigt
+- [x] **1.1 Heatmap standardmäßig rechts (aktuell) starten:** Beim Rendern in `renderHeatmap()` den `.heatmap-scroll`-Container automatisch nach rechts (`scrollLeft = scrollWidth`) scrollen, sodass aktuelle Tage sofort sichtbar sind und ältere nach links gescrollt werden.
+- [x] **1.2 KPI-Karten auf 4-Wochen-Fenster umstellen:** In `renderStats()` Gesamtvolumen (4W + absolute Differenz `vs. Vorzeitraum`), Zone 2 (4W, darunter `Zones 4–5` ohne Vergleich) und Ausgleichs-Einheiten (4W) auf das 4-Wochen-Fenster umgestellt.
+- [x] **1.3 6-Wochen-Trend-Box ohne grünen Hintergrund:** Grünen Hintergrund/Akzentrand bei `.cap-table tbody tr.selected` entfernt (`.cap-spark-wrap` nutzt neutrales `var(--surface-2)`), sodass Grün nur noch in der SVG-Linie/Punkten verwendet wird.
 - [x] **0.1 Alte `Skript.txt`-Logik entfernen:** `parseSkriptConfig()` und den automatischen `fetch("./Skript.txt")`-Aufruf in `autoLoadData()` aus `Index.html` löschen (inkl. Hinweistexte im Sync-Modal und `#sourceInfo`), damit beim Start kein unnötiger 404-Hinweis mehr erscheint.
 - [x] **0.2 Leere aktuelle Woche (`W53`) sauber labeln:** In `renderBodyProxy()` bei Wochen ohne Log-Einträge statt „Blind Spot“ das Label „Offen“ oder „Keine Daten“ anzeigen (insbesondere für die noch laufende Woche).
 - [x] **0.3 Quellen-Spalte (`SIGNAL / QUELLE`) verfeinern:** `fallbackHits` aus `scoreDomainForBucket()` in `renderBodyProxy()` nutzen, um zwischen `Zonen (8×)`, `Mix (X× Z, Y× Proxy)` und `Proxy (ohne Zonen)` zu unterscheiden.
