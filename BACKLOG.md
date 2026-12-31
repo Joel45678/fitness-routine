@@ -7,7 +7,7 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] **2.5 Tab 3 "Auswertung" → Markieren des akteullen Tages in der Heatmap:** Der Punkt des aktuellen Tages soll in der Heatmap mit einem dezenten weißen Rahmen umrandet und markiert sein.
 
 ### Batch 3: Neue Features (einzeln mit /plan umsetzen)
-- [ ] **3.2 Geführter Trainings-Modus („Training starten“):** Im Tab „1. Aktueller Plan“ einen Button „Training starten“ ergänzen. Öffnet eine Vollbild-Karteikarten-Ansicht (Swipe/Buttons vor & zurück) pro Übung inkl. Timer. Nach der letzten Übung des Kraftteils (`## 2. Kraftteil`) einen Button „Neue Runde Kraftteil starten“ anbieten (Runden 1–3), bevor es zu `## 3. Dehnen & Mobility` weitergeht.
+*(alle erledigt)*
 
 ## Ideen / Später
 - [ ] **Zone-1-Hinweis:** Optional einen kurzen Warn-/Info-Badge in der Zonen-Karte anzeigen, falls der Zone-1-Anteil in den letzten 4 Wochen > 65 % liegt.
@@ -15,6 +15,7 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] Export/Download der aktuellen Auswertung als Markdown-Zusammenfassung für den KI-Check-in.
 
 ## Erledigt
+- [x] **3.2 Geführter Trainings-Modus („Training starten“):** Button `#btnStartWorkout` in Tab 1 öffnet das Vollbild-Karteikarten-Overlay `#workoutOverlay` mit Parsing von `## 1. Aufwärmen`, `## 2. Kraftteil`, `## 3. Dehnen & Mobility` (inkl. 3×-Regel-Skip), Vor-/Zurück-Buttons, Touch-Swipe, Pfeiltasten/Esc, eigenem Countdown-Timer (Start/Pause/Reset, visuelles & optionales Web-Audio-Signal, isoliert von `.timer-bar`), Kraftteil-Runden 1–3 und sauberen Fallbacks.
 - [x] **3.1 Tab 2 „Wochenplanung“ → Automatische Trainingsvorschläge:** Statisches Platzhalter-Formular komplett durch datengetriebene Wochenvorschläge (`analyzeTrainingHistory()`, `buildWeeklySuggestions()`, `renderWeek()`) auf Basis der letzten 4–6 Wochen ersetzt (≥ 1 Ruhetag Abstand zwischen intensiven Einheiten inkl. Vorwoche, kurze Mobility-Variante bei hoher Wochenlast, sauberer Fallback bei leeren Daten).
 - [x] **2.4 Floating-Pill Mobile-Tab-Bar:** Auf Smartphones (`<= 720px`) `.tabs` als schwebende Kapsel (`border-radius: 999px`, Abstand zu Rändern & `safe-area-inset-bottom`, `backdrop-filter`, Schatten) über den Inhalt gelegt; aktiven Tab als Pill hervorgehoben sowie `main`-Padding (`96px`) und `.timer-bar`-Offset (`80px`) angepasst.
 - [x] **1.3b Grünen Hintergrund/Rahmen von `.zone-trend-panel` entfernen:** Auf neutrales `var(--surface-2)` und `var(--border)` umgestellt (Grün bleibt nur im SVG-Graphen/Pills).

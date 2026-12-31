@@ -486,6 +486,100 @@
 
     .toast { position: fixed; top: 18px; right: 18px; z-index: 65; background: #ffffff; color: #09090b; padding: 11px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 650; opacity: 0; transform: translateY(-10px); transition: all 0.2s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Guided Workout Mode Overlay (Tab 1) */
+    .workout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.06), transparent 50%),
+        var(--bg);
+      display: none;
+      flex-direction: column;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    .workout-overlay.open { display: flex; }
+    .wo-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      gap: 14px;
+      min-height: 0;
+    }
+    .wo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wo-head-info { min-width: 0; }
+    .wo-phase { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .wo-progress-text { font-size: 0.9rem; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .wo-progress-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .wo-progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.2s ease; }
+    .wo-close { width: 38px; height: 38px; border-radius: 999px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; flex: 0 0 auto; }
+    .wo-card {
+      flex: 1 1 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      touch-action: pan-y;
+    }
+    .wo-intro-note { font-size: 0.78rem; color: var(--muted); padding: 7px 11px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+    .wo-title { margin: 0; font-size: clamp(1.45rem, 4.5vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+    .wo-dose-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .wo-dose { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 650; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-variant-numeric: tabular-nums; }
+    .wo-side { font-size: 0.78rem; color: var(--muted); }
+    .wo-desc { font-size: 1rem; line-height: 1.55; color: #e4e4e7; margin: 0; }
+    .wo-why { font-size: 0.86rem; line-height: 1.45; color: var(--muted); padding: 11px 13px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
+    .wo-why strong { color: var(--text); }
+    .wo-timer-box {
+      margin-top: 6px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .wo-timer-box.done { border-color: var(--accent-border); background: var(--accent-soft); }
+    .wo-timer-readout { font-size: 2.1rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; line-height: 1; color: var(--text); }
+    .wo-timer-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .wo-timer-box.done .wo-timer-sub { color: var(--accent); font-weight: 650; }
+    .wo-round-box {
+      margin-top: 4px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wo-round-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .wo-round-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wo-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+    .wo-nav .btn { padding: 13px 16px; font-size: 0.95rem; justify-content: center; }
+    .wo-hint { text-align: center; font-size: 0.74rem; color: var(--muted); }
     .hidden { display: none; }
 
     /* Mobile Bottom-Tab-Bar */
@@ -683,7 +777,8 @@
         </div>
         <div class="actions">
           <button class="btn btn-sm" id="btnToggleSimRule">3×-Regel simulieren</button>
-          <button class="btn btn-sm btn-primary" id="btnFinishWorkout">Training abschließen &amp; loggen</button>
+          <button class="btn btn-sm btn-primary" id="btnStartWorkout">Training starten</button>
+          <button class="btn btn-sm" id="btnFinishWorkout">Abschließen &amp; loggen</button>
         </div>
       </div>
       <div class="plan-stack md-rendered" id="planSections"></div>
@@ -915,6 +1010,27 @@
           <button type="submit" class="btn btn-sm btn-primary" id="btnFetchSync">Jetzt laden</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div class="workout-overlay" id="workoutOverlay" role="dialog" aria-modal="true" aria-label="Geführter Trainings-Modus">
+    <div class="wo-shell">
+      <div class="wo-head">
+        <div class="wo-head-info">
+          <div class="wo-phase" id="woPhase">—</div>
+          <div class="wo-progress-text" id="woProgressText">Übung 0 / 0</div>
+        </div>
+        <button type="button" class="btn wo-close" id="btnWoClose" aria-label="Trainings-Modus schließen" title="Schließen (Esc)">✕</button>
+      </div>
+      <div class="wo-progress-track"><div class="wo-progress-fill" id="woProgressFill" style="width:0%"></div></div>
+      <div class="wo-card" id="woCard">
+        <div id="woCardBody"></div>
+      </div>
+      <div class="wo-nav">
+        <button type="button" class="btn" id="btnWoPrev">← Zurück</button>
+        <button type="button" class="btn btn-primary" id="btnWoNext">Weiter →</button>
+      </div>
+      <div class="wo-hint">Tipp: Links/rechts wischen oder Pfeiltasten nutzen</div>
     </div>
   </div>
 
@@ -1261,6 +1377,291 @@
     function updateTimerReadout() {
       const s = Math.max(0, state.timer.remaining);
       $("timerReadout").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    /* Guided Workout Mode (Tab 1) */
+    const workout = {
+      open: false,
+      steps: [],
+      index: 0,
+      strengthRound: 1,
+      maxStrengthRounds: 3,
+      touchStartX: null,
+      touchStartY: null,
+      timer: { duration: 0, remaining: 0, running: false, finished: false, interval: null }
+    };
+
+    function parseWorkoutTimerSeconds(dose = "") {
+      const cleaned = cleanMd(dose).replace(/\([^)]*?(?:je|oben|halten)[^)]*\)/gi, " ").trim();
+      if (!cleaned) return { seconds: 0, sideHint: "" };
+      const sideHint = cleaned.match(/pro\s+(Seite|Arm|Bein)/i)?.[0] || "";
+      const secMatch = cleaned.match(/(?<!\bje\s)(?<!\boben\s)(\d{1,3})(?:\s*[–-]\s*\d{1,3})?\s*Sek\.?/i);
+      if (secMatch) {
+        const n = Number(secMatch[1]);
+        if (n >= 5 && n <= 1800) return { seconds: n, sideHint };
+      }
+      const minMatch = cleaned.match(/(\d{1,2}(?:[.,]\d+)?)(?:\s*[–-]\s*\d{1,2}(?:[.,]\d+)?)?\s*Min\.?/i);
+      if (minMatch) {
+        const n = Math.round(parseFloat(minMatch[1].replace(",", ".")) * 60);
+        if (n >= 10 && n <= 3600) return { seconds: n, sideHint };
+      }
+      return { seconds: 0, sideHint };
+    }
+
+    function buildWorkoutSteps(rawMd = "", { skipStrength = false } = {}) {
+      if (!rawMd || !rawMd.trim()) return [];
+      const sections = parseMarkdownSections(rawMd, { hideStrengthSection: skipStrength });
+      const steps = [];
+      sections.forEach((sec) => {
+        const title = sec.title || "";
+        let phase = null;
+        if (/^1\.\s*/.test(title) || /aufwärmen/i.test(title)) phase = "warmup";
+        else if (sec.isStrength || /^2\.\s*kraftteil/i.test(title)) phase = "strength";
+        else if (/^3\.\s*/.test(title) || /dehnen|mobility/i.test(title)) phase = "mobility";
+        if (!phase || (skipStrength && phase === "strength")) return;
+        const rows = sec.table?.rows || [];
+        if (!rows.length) return;
+        const intro = sec.intro?.length ? cleanMd(sec.intro.join(" ")) : "";
+        rows.forEach((cells, rIdx) => {
+          const name = cleanMd(cells[0] || "Übung");
+          const desc = cells[1] || "";
+          const dose = cleanMd(cells[2] || "");
+          const why = cells[3] || "";
+          const { seconds, sideHint } = parseWorkoutTimerSeconds(dose);
+          steps.push({
+            phase,
+            phaseTitle: title,
+            phaseIntro: rIdx === 0 ? intro : "",
+            name,
+            desc,
+            dose,
+            why,
+            timerSec: seconds,
+            sideHint,
+            indexInPhase: rIdx,
+            phaseCount: rows.length,
+            isFirstInPhase: rIdx === 0,
+            isLastInPhase: rIdx === rows.length - 1
+          });
+        });
+      });
+      return steps;
+    }
+
+    function playWorkoutBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (_) {}
+    }
+
+    function formatMmSs(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function stopWorkoutTimer() {
+      clearInterval(workout.timer.interval);
+      workout.timer.interval = null;
+      workout.timer.running = false;
+    }
+
+    function resetWorkoutTimer(durationSec) {
+      stopWorkoutTimer();
+      workout.timer.duration = durationSec || 0;
+      workout.timer.remaining = durationSec || 0;
+      workout.timer.finished = false;
+      updateWorkoutTimerUi();
+    }
+
+    function updateWorkoutTimerUi() {
+      const box = $("woTimerBox");
+      const readout = $("woTimerReadout");
+      const sub = $("woTimerSub");
+      const toggleBtn = $("btnWoTimerToggle");
+      if (!box || !readout || !toggleBtn) return;
+      readout.textContent = formatMmSs(workout.timer.remaining);
+      box.classList.toggle("done", workout.timer.finished);
+      if (sub) {
+        if (workout.timer.finished) sub.textContent = "Fertig!";
+        else if (workout.timer.running) sub.textContent = "Countdown läuft …";
+        else sub.textContent = `${workout.timer.duration} Sek. Countdown`;
+      }
+      toggleBtn.textContent = workout.timer.running ? "Pause" : (workout.timer.finished ? "Nochmal" : "Start");
+    }
+
+    function toggleWorkoutTimer() {
+      if (!workout.timer.duration) return;
+      if (workout.timer.running) {
+        stopWorkoutTimer();
+        updateWorkoutTimerUi();
+        return;
+      }
+      if (workout.timer.remaining <= 0 || workout.timer.finished) {
+        workout.timer.remaining = workout.timer.duration;
+        workout.timer.finished = false;
+      }
+      workout.timer.running = true;
+      updateWorkoutTimerUi();
+      workout.timer.interval = setInterval(() => {
+        if (!workout.timer.running) return;
+        workout.timer.remaining -= 1;
+        if (workout.timer.remaining <= 0) {
+          workout.timer.remaining = 0;
+          workout.timer.finished = true;
+          stopWorkoutTimer();
+          playWorkoutBeep();
+          const cur = workout.steps[workout.index];
+          toast(`Fertig: ${cur?.name || "Timer"}`);
+        }
+        updateWorkoutTimerUi();
+      }, 1000);
+    }
+
+    function renderWorkoutCard() {
+      const step = workout.steps[workout.index];
+      if (!step) return;
+      const isStrengthEnd = step.phase === "strength" && step.isLastInPhase;
+      const isVeryLast = workout.index === workout.steps.length - 1;
+      const roundLabel = step.phase === "strength" ? ` · Runde ${workout.strengthRound}/${workout.maxStrengthRounds}` : "";
+      $("woPhase").textContent = `${step.phaseTitle}${roundLabel}`;
+      $("woProgressText").textContent = `Übung ${step.indexInPhase + 1} / ${step.phaseCount} (Gesamt ${workout.index + 1}/${workout.steps.length})`;
+      $("woProgressFill").style.width = `${Math.round(((workout.index + 1) / workout.steps.length) * 100)}%`;
+
+      const timerHtml = step.timerSec > 0 ? `
+        <div class="wo-timer-box" id="woTimerBox">
+          <div>
+            <div class="wo-timer-readout" id="woTimerReadout">${formatMmSs(step.timerSec)}</div>
+            <div class="wo-timer-sub" id="woTimerSub">${step.timerSec} Sek. Countdown</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-sm btn-primary" id="btnWoTimerToggle">Start</button>
+            <button type="button" class="btn btn-sm" id="btnWoTimerReset">Reset</button>
+          </div>
+        </div>
+      ` : "";
+
+      let roundHtml = "";
+      if (isStrengthEnd) {
+        const hasMoreRounds = workout.strengthRound < workout.maxStrengthRounds;
+        const mobilityIdx = workout.steps.findIndex((s) => s.phase === "mobility");
+        const nextBtnLabel = mobilityIdx >= 0 ? "Weiter zu Dehnen & Mobility" : "Training abschließen";
+        roundHtml = `
+          <div class="wo-round-box">
+            <div class="wo-round-title">Runde ${workout.strengthRound}/${workout.maxStrengthRounds} abgeschlossen${hasMoreRounds ? "" : " – stark!"}</div>
+            <div class="wo-round-actions">
+              ${hasMoreRounds ? `<button type="button" class="btn btn-sm btn-primary" id="btnWoNextRound">Neue Runde Kraftteil starten (Runde ${workout.strengthRound + 1}/${workout.maxStrengthRounds})</button>` : ""}
+              <button type="button" class="btn btn-sm ${hasMoreRounds ? "" : "btn-primary"}" id="btnWoToMobility">${escapeHtml(nextBtnLabel)}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      $("woCardBody").innerHTML = `
+        ${step.phaseIntro ? `<div class="wo-intro-note">${renderInlineMd(step.phaseIntro, { withTimers: false })}</div>` : ""}
+        <h2 class="wo-title">${escapeHtml(step.name)}</h2>
+        ${step.dose ? `<div class="wo-dose-row"><span class="wo-dose">${escapeHtml(step.dose)}</span></div>` : ""}
+        ${step.desc ? `<p class="wo-desc">${renderInlineMd(step.desc, { withTimers: false })}</p>` : ""}
+        ${step.why ? `<div class="wo-why"><strong>Warum genau das?</strong> ${renderInlineMd(step.why, { withTimers: false })}</div>` : ""}
+        ${timerHtml}
+        ${roundHtml}
+      `;
+
+      resetWorkoutTimer(step.timerSec);
+
+      const toggleBtn = $("btnWoTimerToggle");
+      const resetBtn = $("btnWoTimerReset");
+      if (toggleBtn) toggleBtn.addEventListener("click", toggleWorkoutTimer);
+      if (resetBtn) resetBtn.addEventListener("click", () => resetWorkoutTimer(step.timerSec));
+      const roundBtn = $("btnWoNextRound");
+      if (roundBtn) roundBtn.addEventListener("click", workoutStartNextRound);
+      const mobBtn = $("btnWoToMobility");
+      if (mobBtn) mobBtn.addEventListener("click", workoutJumpToMobility);
+
+      $("btnWoPrev").disabled = workout.index === 0;
+      const nextBtn = $("btnWoNext");
+      if (isVeryLast) nextBtn.textContent = "Training abschließen";
+      else if (isStrengthEnd && workout.strengthRound < workout.maxStrengthRounds) nextBtn.textContent = `Runde ${workout.strengthRound + 1}/${workout.maxStrengthRounds} starten`;
+      else nextBtn.textContent = "Weiter →";
+    }
+
+    function workoutGoTo(newIndex) {
+      if (newIndex < 0 || newIndex >= workout.steps.length) return;
+      workout.index = newIndex;
+      renderWorkoutCard();
+    }
+
+    function workoutStartNextRound() {
+      const startIdx = workout.steps.findIndex((s) => s.phase === "strength");
+      if (startIdx < 0) return workoutJumpToMobility();
+      if (workout.strengthRound < workout.maxStrengthRounds) workout.strengthRound += 1;
+      workoutGoTo(startIdx);
+    }
+
+    function workoutJumpToMobility() {
+      const mobIdx = workout.steps.findIndex((s) => s.phase === "mobility");
+      if (mobIdx >= 0) workoutGoTo(mobIdx);
+      else finishGuidedWorkout();
+    }
+
+    function workoutNext() {
+      const step = workout.steps[workout.index];
+      if (!step) return;
+      if (step.phase === "strength" && step.isLastInPhase && workout.strengthRound < workout.maxStrengthRounds) {
+        workoutStartNextRound();
+        return;
+      }
+      if (workout.index >= workout.steps.length - 1) {
+        finishGuidedWorkout();
+        return;
+      }
+      workoutGoTo(workout.index + 1);
+    }
+
+    function workoutPrev() {
+      if (workout.index <= 0) return;
+      workoutGoTo(workout.index - 1);
+    }
+
+    function openWorkoutMode() {
+      const hobbyCount = hobbyCountLast7Days();
+      const skipStrength = hobbyCount !== null && hobbyCount >= 3;
+      const rawMd = state.data.aktueller_plan.rawMarkdown || "";
+      const steps = buildWorkoutSteps(rawMd, { skipStrength });
+      if (!steps.length) {
+        toast("Kein Trainingsplan mit Übungen geladen");
+        return;
+      }
+      workout.steps = steps;
+      workout.index = 0;
+      workout.strengthRound = 1;
+      workout.open = true;
+      $("workoutOverlay").classList.add("open");
+      renderWorkoutCard();
+    }
+
+    function closeWorkoutMode() {
+      stopWorkoutTimer();
+      workout.open = false;
+      $("workoutOverlay").classList.remove("open");
+    }
+
+    function finishGuidedWorkout() {
+      closeWorkoutMode();
+      $("logDate").value = todayIso();
+      $("logSport").value = "Kraft & Dehnen";
+      $("logModal").classList.add("open");
     }
 
     /* Week & Prompt */
@@ -2154,6 +2555,32 @@
     $("btnCopyPrompt").addEventListener("click", async () => { await navigator.clipboard.writeText(buildPrompt()); toast("KI-Check-in kopiert"); });
     $("btnOpenLogModal").addEventListener("click", () => { $("logDate").value = todayIso(); $("logModal").classList.add("open"); });
     $("btnFinishWorkout").addEventListener("click", () => { $("logDate").value = todayIso(); $("logSport").value = "Kraft & Dehnen"; $("logModal").classList.add("open"); });
+    $("btnStartWorkout").addEventListener("click", openWorkoutMode);
+    $("btnWoClose").addEventListener("click", closeWorkoutMode);
+    $("btnWoPrev").addEventListener("click", workoutPrev);
+    $("btnWoNext").addEventListener("click", workoutNext);
+    $("woCard").addEventListener("touchstart", (e) => {
+      if (!workout.open || !e.touches?.length) return;
+      workout.touchStartX = e.touches[0].clientX;
+      workout.touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    $("woCard").addEventListener("touchend", (e) => {
+      if (!workout.open || workout.touchStartX === null || !e.changedTouches?.length) return;
+      const dx = e.changedTouches[0].clientX - workout.touchStartX;
+      const dy = e.changedTouches[0].clientY - workout.touchStartY;
+      workout.touchStartX = null;
+      workout.touchStartY = null;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) workoutNext();
+        else workoutPrev();
+      }
+    }, { passive: true });
+    document.addEventListener?.("keydown", (e) => {
+      if (!workout.open) return;
+      if (e.key === "Escape") closeWorkoutMode();
+      else if (e.key === "ArrowRight") workoutNext();
+      else if (e.key === "ArrowLeft") workoutPrev();
+    });
     $("btnOpenSyncModal").addEventListener("click", () => $("syncModal").classList.add("open"));
     document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open")));
     $("noteFilter").addEventListener("input", renderNotes);

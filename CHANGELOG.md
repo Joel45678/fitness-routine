@@ -1,5 +1,8 @@
 # Changelog – Sport-Dashboard
 
+## 2026-12-31 (3.2 Geführter Trainings-Modus)
+- **3.2 Geführter Vollbild-Karteikarten-Modus** (`#btnStartWorkout`, `#workoutOverlay`, `parseWorkoutTimerSeconds()`, `buildWorkoutSteps()`, `openWorkoutMode()`, `renderWorkoutCard()`, `workoutStartNextRound()`, `workoutJumpToMobility()`, isolierter `workout.timer`): Parst Abschnitte `1–3` via bestehendem `parseMarkdownSections()` (beachtet 3×-Regel), ignoriert Halte-Cues wie `je 2 Sek. halten` beim Timer, bietet Vor-/Zurück-Buttons, Touch-Swipe, Tastatursteuerung (`ArrowLeft`/`ArrowRight`/`Escape`), unabhängigen Countdown-Timer (Start/Pause/Reset + visuelles/akustisches Ende-Signal ohne Konflikt mit `.timer-bar`), Kraftteil-Runden `1/3 → 2/3 → 3/3` (inkl. vorzeitigem Wechsel zu `Dehnen & Mobility`) sowie Fallbacks bei fehlenden Abschnitten/Zeiten. Unbeteiligte Funktionen (`buildPrompt()`, Sync, `scoreDomainForBucket()`, `renderStats()`, `renderWeek()`) unberührt.
+
 ## 2026-12-31 (3.1 Automatische Wochenvorschläge)
 - **3.1 Tab 2 „Wochenplanung“ – Automatische Trainingsvorschläge** (`isIntensiveSession()`, `analyzeTrainingHistory()`, `buildWeeklySuggestions()`, `renderWeek()`, `#weekSuggestionsCard`): Statisches Platzhalter-Formular (`#planDaySelect`/`#planSportSelect`/`#btnSavePlannedDay`) komplett durch eine kompakte, datengetriebene Übersicht für die verbleibenden Tage der Woche ersetzt (Basis: 4–6W Historie, harter ≥ 1-Ruhetag-Puffer zwischen intensiven Einheiten inkl. Vorwoche, `Mobility kurz` bei hoher Wochenlast, kein Back-to-Back-Balance, neutraler Fallback ohne Log-Daten). `buildPrompt()` und alle übrigen Tabs bleiben unberührt.
 
