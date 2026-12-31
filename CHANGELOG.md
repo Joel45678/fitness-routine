@@ -1,5 +1,11 @@
 # Changelog – Sport-Dashboard
 
+## 2026-12-31 (Fix 1.3b & Batch 2)
+- **1.3b `.zone-trend-panel` neutralisiert** (CSS `.zone-trend-panel`): Grünen `linear-gradient`-Hintergrund und `var(--accent-border)` durch neutrales `var(--surface-2)` bzw. `var(--border)` ersetzt.
+- **2.1 Sync-Modal als Start-Screen** (`autoLoadData()`): Öffnet `#syncModal` automatisch, wenn beim Start keine Zugangsdaten vorhanden sind und `!state.loaded` gilt (sowie bei fehlgeschlagenem Start-Sync).
+- **2.2 Mobile Bottom-Tab-Bar** (`@media (max-width: 720px)`, `.tabs`, `.tab-icon`, `.tab-label`): `.tabs` unten fixiert mit kompakten Inline-SVG-Icons (`aria-label`/`title`), `header`-`backdrop-filter` auf Mobile entfernt (damit `position: fixed` am Viewport ankert), `main`-Padding und `.timer-bar`-Position unten angepasst.
+- **2.3 Kapazitäten-Matrix mobil optimiert** (`@media (max-width: 640px)`, `.cap-matrix-table`, `renderBodyProxy()`): Umbrüche bei Kategorienamen, kompaktere Badges, `Signal / Quelle`-Spalte mobil ausgeblendet (`.cap-signal-col`) und als Untertitel unter dem Bereichsnamen angezeigt (`.cap-signal-sub`). `#healthMetricsCard` bleibt unberührt.
+
 ## 2026-12-31 (Batch 1)
 - **1.1 Heatmap standardmäßig rechts starten** (`renderHeatmap()`, Tab-Wechsel `stats`): `.heatmap-scroll` wird nach dem Rendern und beim Wechsel auf den Tab „3. Auswertungen“ automatisch nach rechts gescrollt (`scrollLeft = scrollWidth`); Klicks auf einzelne Tage deaktivieren das automatische Zurückscrollen (`autoScroll = false`).
 - **1.2 KPI-Karten auf 4-Wochen-Fenster umgestellt** (`renderStats()`): Gesamtvolumen (4W) mit absoluter Differenz (`vs. Vorzeitraum`), Zone 2 (Base, 4W) mit `Zones 4–5` (4W, ohne Vergleich) und Ausgleichs-Einheiten (4W) nutzen dasselbe 28-Tage-Fenster.
