@@ -14,6 +14,7 @@ Ideen, Bugs und Optimierungen einfach als Checkbox-Punkt sammeln.
 - [ ] Export/Download der aktuellen Auswertung als Markdown-Zusammenfassung für den KI-Check-in.
 
 ## Erledigt
+- [x] **2.4 Floating-Pill Mobile-Tab-Bar:** Auf Smartphones (`<= 720px`) `.tabs` als schwebende Kapsel (`border-radius: 999px`, Abstand zu Rändern & `safe-area-inset-bottom`, `backdrop-filter`, Schatten) über den Inhalt gelegt; aktiven Tab als Pill hervorgehoben sowie `main`-Padding (`96px`) und `.timer-bar`-Offset (`80px`) angepasst.
 - [x] **1.3b Grünen Hintergrund/Rahmen von `.zone-trend-panel` entfernen:** Auf neutrales `var(--surface-2)` und `var(--border)` umgestellt (Grün bleibt nur im SVG-Graphen/Pills).
 - [x] **2.1 Sync-Modal als Start-Screen ("Login"):** `#syncModal` öffnet beim Start automatisch, sofern noch keine Live-Daten geladen sind (`!state.loaded`).
 - [x] **2.2 Mobile Bottom-Tab-Bar:** Auf Smartphones (`@media (max-width: 720px)`) `.tabs` unten fixiert mit kompakten Inline-SVG-Icons (`aria-label`/`title`), `header`-`backdrop-filter` deaktiviert, `main`-Padding und `.timer-bar`-Abstand unten angepasst.

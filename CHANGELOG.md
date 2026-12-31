@@ -1,5 +1,8 @@
 # Changelog – Sport-Dashboard
 
+## 2026-12-31 (2.4 Floating-Pill Tab-Bar)
+- **2.4 Floating-Pill Mobile-Tab-Bar** (`@media (max-width: 720px)`, `.tabs`, `.tab`, `.tab.active`): Schwebende Kapsel (`border-radius: 999px`, `width: min(calc(100% - 28px), 380px)`, `bottom: calc(14px + env(safe-area-inset-bottom))`, `backdrop-filter: blur(18px) saturate(150%)`, Schatten), aktiver Tab als Pill hervorgehoben; `main`-Padding unten auf `96px` und `.timer-bar`-Offset auf `80px` (+ `safe-area-inset-bottom`) nachgezogen.
+
 ## 2026-12-31 (Fix 1.3b & Batch 2)
 - **1.3b `.zone-trend-panel` neutralisiert** (CSS `.zone-trend-panel`): Grünen `linear-gradient`-Hintergrund und `var(--accent-border)` durch neutrales `var(--surface-2)` bzw. `var(--border)` ersetzt.
 - **2.1 Sync-Modal als Start-Screen** (`autoLoadData()`): Öffnet `#syncModal` automatisch, wenn beim Start keine Zugangsdaten vorhanden sind und `!state.loaded` gilt (sowie bei fehlgeschlagenem Start-Sync).
