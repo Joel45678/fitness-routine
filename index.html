@@ -890,7 +890,7 @@
             <span class="meta" id="bentoDotsCount">0 Tage</span>
           </div>
           <div class="bento-dots" id="bentoDots" role="img" aria-label="28-Tage-Verlauf Kraft & Dehnen"></div>
-          <div class="bento-meta-row" id="bentoMetaRow"></div>
+          <!--<div class="bento-meta-row" id="bentoMetaRow"></div>-->
         </div>
         <div class="bento-card bento-cta" id="bentoCtaCard">
           <div>
@@ -1521,11 +1521,11 @@
       const meta = extractPlanMeta(state.data.aktueller_plan.rawMarkdown || "");
       const clockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
       const dumbbellSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>`;
-      $("bentoMetaRow").innerHTML = [
+      /*$("bentoMetaRow").innerHTML = [
         `<span class="bento-chip" title="Dauer">${clockSvg}<span>${escapeHtml(meta.duration || "n/a")}</span></span>`,
         `<span class="bento-chip" title="${escapeHtml(meta.equipment || "Equipment: n/a")}">${dumbbellSvg}<span>${escapeHtml(meta.equipment || "n/a")}</span></span>`,
         `<span class="bento-chip" title="Planstand">Stand: ${escapeHtml(meta.stand || "n/a")}</span>`
-      ].join("");
+      ].join("");*/
 
       $("bentoCtaCard").classList.toggle("warn", isShort);
       if (hobbyCount === null) {
